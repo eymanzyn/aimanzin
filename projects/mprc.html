@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPRC Procurement System — Aiman Zin</title>
+    <meta name="description" content="Case study: the MPRC procurement system, covering purchase requisitions, quotations, tenders and multi-level approvals, built with Laravel.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/project.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <nav class="nav">
+            <a href="../index.html" class="nav__logo"><i></i>aiman.dev</a>
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <header class="p-hero">
+            <a href="../index.html#work" class="back" data-reveal>← All projects</a>
+            <div class="label" data-reveal>// case study 05 · government-linked</div>
+            <h1 data-reveal style="--d:.06s">MPRC <span class="grad-text">Procurement System</span></h1>
+            <p class="lead" data-reveal style="--d:.12s">
+                The procurement system for <strong>Malaysia Petroleum Resources Corporation</strong>. It takes a purchase from the first
+                requisition to the final award, through quotations or a full tender, with <strong>every approval tracked</strong> along the way.
+            </p>
+            <dl class="meta" data-reveal style="--d:.18s">
+                <div><dt>Role</dt><dd>Software developer (team)</dd></div>
+                <div><dt>Period</dt><dd>2024 – 2026</dd></div>
+                <div><dt>Type</dt><dd>Fixes &amp; maintenance</dd></div>
+                <div><dt>Stack</dt><dd>Laravel · Bootstrap · DomPDF</dd></div>
+            </dl>
+            <a href="https://procurement-system.mprc.gov.my/login" class="live" target="_blank" rel="noopener" data-reveal style="--d:.22s"><i></i>View live system ↗</a>
+            <div class="cover" data-reveal style="--d:.26s">
+                <div class="window">
+                    <div class="window__bar"><i></i><i></i><i></i><span>proj-mprc — procurement status</span></div>
+                    <div class="term"><pre class="js-term" data-lines='[
+"$ php artisan procurement:trace RFQ",
+"<y>PR</y>   Purchase Requisition created",
+"<y>PR</y>   approved by Verifier, then Head of HRCS",
+"<y>QE</y>   Quotation Enquiry sent to vendors",
+"<y>SQ</y>   Summary of Quotation validated",
+"<y>SQ</y>   approved by Head of HRCS",
+"<y>PO</y>   PO/SO emailed to the vendor",
+"<g>✓ Procurement complete</g>"]'></pre></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// overview</div>
+                <h2>Paper trails, made digital</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.08s">
+                <p>Public-sector procurement runs on documents and sign-offs: requisitions, quotations, memos, board papers, letters of award. Each one has to be checked and approved by the right person, in the right order.</p>
+                <p>This system holds that whole process in one place. It supports <strong>three procurement methods</strong>: Direct Award, Request for Quotation and Request for Proposal. Each one follows its own approval path, and every step is recorded as a status, so anyone can see where a purchase is and who it is waiting on.</p>
+                <p>It is a team project at Invenico Asia. My part was fixing reported issues and keeping the system running.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// two paths</div>
+            <h2 data-reveal style="--d:.06s">Quotation or tender</h2>
+            <div class="grid-2">
+                <div class="card feature" data-reveal><div class="ico">RFQ</div><h3>Request for Quotation</h3><p>A purchase requisition is approved by a verifier and the Head of HRCS. Vendors receive a quotation enquiry and submit quotes. The procurement department adjusts and validates a summary of quotations, which goes back up for approval. The PO or SO is then signed and emailed to the vendor.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">RFP</div><h3>Tender (Request for Proposal)</h3><p>A market survey is approved by the Head of HRCS or the President/CEO. Then come a justification memo, a tender briefing or site visit, a proposal enquiry, the required documents, a recommendation memo and a tender board paper. It ends with the letter of award, the contract agreement and LHDN stamping.</p></div>
+            </div>
+        </section>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// approvals</div>
+                <h2>Who signs off</h2>
+            </div>
+            <ol class="steps">
+                <li class="card" data-reveal><h3>Reviewer &amp; Verifier</h3><p>Check requisitions, summaries and justification memos, and can send them back with a rejection.</p></li>
+                <li class="card" data-reveal style="--d:.05s"><h3>Procurement Department</h3><p>Adjusts and validates quotation summaries and recommendation memos, and sends the final PO/SO or letter of award.</p></li>
+                <li class="card" data-reveal style="--d:.1s"><h3>Head of HRCS</h3><p>Approves requisitions, market surveys and quotation summaries, and verifies recommendation memos.</p></li>
+                <li class="card" data-reveal style="--d:.15s"><h3>President / CEO</h3><p>Gives final approval on larger procurements, recommendation memos and letters of award.</p></li>
+            </ol>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// technical highlights</div>
+            <h2 data-reveal style="--d:.06s">Under the hood</h2>
+            <div class="grid-2">
+                <div class="card hl" data-reveal>
+                    <span class="tag">workflow</span>
+                    <h3>Status-driven process</h3>
+                    <p>Each procurement moves through a fixed list of statuses, from "Purchase Requisition in progress" to "Procurement complete". Every approval or rejection moves it to the next status, so the dashboard always shows the current step and who it is waiting on.</p>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">notifications</span>
+                    <h3>Email at every hand-off</h3>
+                    <p>13 mail classes cover the hand-offs: waiting for a reviewer, verifier, HRCS or CEO, procurement adjustment or release, plus the quotation enquiries, proposal enquiries, purchase orders and letters of regret that go out to vendors.</p>
+                </div>
+                <div class="card hl" data-reveal>
+                    <span class="tag">bug fix · mine</span>
+                    <h3>Saving a memo with no evaluation team</h3>
+                    <p>Updating a justification memo crashed when the evaluation committee lists were empty. I added guards so the technical and commercial members are only saved when names are present (issue 2024/12/002).</p>
+<pre><span class="t-k">if</span> (<span class="t-f">count</span>($request<span class="t-k">-></span>technical_name) <span class="t-k">!=</span> <span class="t-v">0</span>) {
+  <span class="t-c">// save each technical evaluation member</span>
+}</pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">documents · mine</span>
+                    <h3>PDFs that print right</h3>
+                    <p>Official documents such as letters of award and purchase orders are generated as PDFs with DomPDF. I fixed the PDF stylesheet and the letter of award and PO/SO output, so the printed documents lay out correctly.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// by the numbers</div>
+            <h2 data-reveal style="--d:.06s">Scale</h2>
+            <div class="stats">
+                <div class="card stat" data-reveal><strong data-count="3">0</strong><span>Procurement methods</span></div>
+                <div class="card stat" data-reveal style="--d:.06s"><strong data-count="58">0</strong><span>Tracked process statuses</span></div>
+                <div class="card stat" data-reveal style="--d:.12s"><strong data-count="13">0</strong><span>Email notifications</span></div>
+                <div class="card stat" data-reveal style="--d:.18s"><strong data-count="71">0</strong><span>Data models</span></div>
+            </div>
+            <h3 class="tech-title" data-reveal>Technologies used</h3>
+            <ul class="tech">
+                <li class="card" data-reveal style="--d:0.00s"><img src="../assets/icons/php.svg" alt="" width="36" height="36" loading="lazy">PHP</li>
+                <li class="card" data-reveal style="--d:0.04s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Laravel</li>
+                <li class="card" data-reveal style="--d:0.08s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Blade</li>
+                <li class="card" data-reveal style="--d:0.12s"><img src="../assets/icons/bootstrap.svg" alt="" width="36" height="36" loading="lazy">Bootstrap</li>
+                <li class="card" data-reveal style="--d:0.16s"><img src="../assets/icons/javascript.svg" alt="" width="36" height="36" loading="lazy">JavaScript</li>
+                <li class="card" data-reveal style="--d:0.20s"><img src="../assets/icons/mysql.svg" alt="" width="36" height="36" loading="lazy">MySQL</li>
+                <li class="card" data-reveal style="--d:0.24s"><img src="../assets/icons/pdf.svg" alt="" width="36" height="36" loading="lazy">DomPDF</li>
+                <li class="card" data-reveal style="--d:0.28s"><img src="../assets/icons/mail.svg" alt="" width="36" height="36" loading="lazy">Laravel Mail</li>
+                <li class="card" data-reveal style="--d:0.32s"><img src="../assets/icons/shield.svg" alt="" width="36" height="36" loading="lazy">Roles &amp; Permissions</li>
+                <li class="card" data-reveal style="--d:0.36s"><img src="../assets/icons/gitlab.svg" alt="" width="36" height="36" loading="lazy">GitLab CI</li>
+                <li class="card" data-reveal style="--d:0.40s"><img src="../assets/icons/git.svg" alt="" width="36" height="36" loading="lazy">Git</li>
+            </ul>
+        </section>
+
+        <a href="netsmart-hr.html" class="card next" data-reveal>
+            <small>Back to the start →</small>
+            <h2>NetSmart HR System <span class="arrow">→</span></h2>
+        </a>
+
+        <footer class="footer">
+            <span>© 2026 Aiman Zin</span>
+            <a href="../index.html">← Back to portfolio</a>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="../assets/js/project.js"></script>
+</body>
+</html>
