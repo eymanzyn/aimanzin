@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSmart HR System — Aiman Zin</title>
+    <meta name="description" content="Case study: a Laravel HR system covering leave, claims, overtime and payroll with four role-based portals.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/project.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <nav class="nav">
+            <a href="../index.html" class="nav__logo"><i></i>aiman.dev</a>
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <header class="p-hero">
+            <a href="../index.html#work" class="back" data-reveal>← All projects</a>
+            <div class="label" data-reveal>// case study 01 · featured</div>
+            <h1 data-reveal style="--d:.06s">NetSmart <span class="grad-text">HR System</span></h1>
+            <p class="lead" data-reveal style="--d:.12s">
+                A complete HR portal for leave, claims, overtime and payroll. <strong>Four role-based portals</strong> share one
+                approval chain that runs from a staff request all the way to <strong>CEO sign-off and a bank file</strong>.
+            </p>
+            <dl class="meta" data-reveal style="--d:.18s">
+                <div><dt>Role</dt><dd>Full-stack developer</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Type</dt><dd>Internal business system</dd></div>
+                <div><dt>Stack</dt><dd>Laravel 13 · Tailwind 4</dd></div>
+            </dl>
+            <div class="cover" data-reveal style="--d:.24s">
+                <div class="window">
+                    <div class="window__bar"><i></i><i></i><i></i><span>hr.netsmart — dashboard</span></div>
+                    <img src="../assets/projects/02b-dashboard-hr.png" alt="NetSmart HR dashboard">
+                </div>
+            </div>
+        </header>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// overview</div>
+                <h2>Paper forms, moved online without losing their shape</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.08s">
+                <p>HR work used to mean leave slips, claim forms, OT timesheets and payroll sign-offs. The system keeps the layouts people already know. <strong>Every form prints exactly like its paper version.</strong> Approvals, calculations and records now live in one place.</p>
+                <p>Each person sees a portal that matches their role. Every decision is stored with the approver's signature, so HR can trace who approved what and when.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// four portals</div>
+            <h2 data-reveal style="--d:.06s">One system, four views</h2>
+            <div class="grid-2">
+                <div class="card feature" data-reveal><div class="ico">S</div><h3>Staff</h3><p>Apply for leave, claims and overtime, then track each one through approval. Download payslips once payroll is approved.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">M</div><h3>Manager</h3><p>Approve requests from direct reports from a "My team" view, and use the same self-service pages as staff.</p></div>
+                <div class="card feature" data-reveal><div class="ico">H</div><h3>HR</h3><p>Verify claims and OT, manage employees and leave records, import staff from CSV, run payroll and generate the bank file.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">C</div><h3>CEO</h3><p>Give final approval on claims and payroll, plus leave for their own direct reports.</p></div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// modules</div>
+            <h2 data-reveal style="--d:.06s">What's inside</h2>
+            <div class="grid-3">
+                <div class="card feature" data-reveal><div class="ico">◷</div><h3>Leave</h3><p>Nine leave types, from annual and medical to maternity and compassionate.</p><ul><li>Eligibility checks probation, marital status, gender from the IC, and service years</li><li>Annual leave needs advance notice, so past dates go through as emergency leave</li><li>Carry-forward capped at 6 days, expiring 30 April</li></ul></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">RM</div><h3>Claims</h3><p>Meal, mileage, accommodation, medical and other claims, each with its own rules.</p><ul><li>Per-meal limits and one meal claim per day</li><li>Mileage paid at a fixed rate per km</li><li>Yearly cap on medical claims</li></ul></div>
+                <div class="card feature" data-reveal style="--d:.12s"><div class="ico">OT</div><h3>Overtime</h3><p>Same two steps as the paper process: an OT request first, then a monthly OT claim with the signed timesheet attached.</p><ul><li>1.5× normal day, 2× rest day, 3× public holiday</li></ul></div>
+                <div class="card feature" data-reveal><div class="ico">▦</div><h3>Payroll</h3><p>Three run types: end of month, mid-month advance (recovered later), and off-cycle for staff who were held back.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">⎙</div><h3>Print &amp; import</h3><p>Print-ready layouts for every form, payroll run and payslip, plus a CSV staff import with a downloadable template.</p></div>
+                <div class="card feature" data-reveal style="--d:.12s"><div class="ico">✎</div><h3>Signatures</h3><p>Each approval step saves a copy of the approver's digital signature, and people are notified in the app at every step.</p></div>
+            </div>
+        </section>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// payroll flow</div>
+                <h2>From draft to bank file</h2>
+                <p class="prose" style="font-size:.98rem">Staff can only see payslips after the CEO approves the run. The CEO can also send a run back to draft.</p>
+            </div>
+            <ol class="steps">
+                <li class="card" data-reveal><h3>Draft</h3><p>HR generates the run: gross pay, pro-rata pay for joiners and leavers, approved claims, OT and unpaid leave deductions.</p></li>
+                <li class="card" data-reveal style="--d:.05s"><h3>HR verified</h3><p>HR checks the figures and signs off.</p></li>
+                <li class="card" data-reveal style="--d:.1s"><h3>Manager check</h3><p>An optional second checker reviews the run.</p></li>
+                <li class="card" data-reveal style="--d:.15s"><h3>CEO approval</h3><p>The CEO approves the run, or returns it to draft with changes.</p></li>
+                <li class="card" data-reveal style="--d:.2s"><h3>Bank file</h3><p>The system generates a pipe-separated bank file with a header, one detail line per employee and a trailer. Payslips are then released.</p></li>
+            </ol>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// technical highlights</div>
+            <h2 data-reveal style="--d:.06s">The interesting parts</h2>
+            <div class="grid-2">
+                <div class="card hl" data-reveal>
+                    <span class="tag">integrity</span>
+                    <h3>Tamper-evident sign-offs</h3>
+                    <p>Each payroll signature stores a hash of the figures at the moment of signing. The run view re-checks every signature, so any change made after someone signed is flagged straight away.</p>
+<pre><span class="t-c">// on sign</span>
+signature.hash = <span class="t-f">hash</span>(run.figures)
+<span class="t-c">// on view</span>
+<span class="t-f">hash_equals</span>(signature.hash, <span class="t-f">hash</span>(run.figures))</pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">compliance</span>
+                    <h3>Malaysian statutory deductions</h3>
+                    <p>EPF, SOCSO, EIS and HRDF are calculated for every payslip. Monthly tax (PCB) follows the LHDN formula, using year-to-date totals from earlier approved payslips. Claims are added to gross pay but are not counted as wages for these deductions.</p>
+                </div>
+                <div class="card hl" data-reveal>
+                    <span class="tag">rules</span>
+                    <h3>Overtime math that matches the payslip</h3>
+                    <p>The hourly rate comes from basic salary, and each OT line is multiplied by its day type. The system rejects OT request lines that overlap, checked to the minute. A claim can only use approved request lines, for the same or a shorter time.</p>
+<pre>hourly       = basic <span class="t-k">÷</span> <span class="t-v">26</span> <span class="t-k">÷</span> <span class="t-v">8</span>
+normal day   <span class="t-k">×</span> <span class="t-v">1.5</span>
+rest day     <span class="t-k">×</span> <span class="t-v">2.0</span>
+public hol.  <span class="t-k">×</span> <span class="t-v">3.0</span></pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">workflow</span>
+                    <h3>Rejected MC becomes unpaid leave</h3>
+                    <p>A rejected medical leave isn't simply dropped. The system converts it to unpaid leave, and payroll deducts it at basic ÷ 26. Decisions run inside a locked database transaction, so two approvers can't decide the same request twice.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// by the numbers</div>
+            <h2 data-reveal style="--d:.06s">Scale</h2>
+            <div class="stats">
+                <div class="card stat" data-reveal><strong data-count="114">0</strong><span>Automated feature tests (Pest)</span></div>
+                <div class="card stat" data-reveal style="--d:.06s"><strong data-count="9">0</strong><span>Leave types with their own rules</span></div>
+                <div class="card stat" data-reveal style="--d:.12s"><strong data-count="15">0</strong><span>Service classes for the business logic</span></div>
+                <div class="card stat" data-reveal style="--d:.18s"><strong data-count="55">0</strong><span>Blade views, including print layouts</span></div>
+            </div>
+            <h3 class="tech-title" data-reveal>Technologies used</h3>
+            <ul class="tech">
+                <li class="card" data-reveal style="--d:0.00s"><img src="../assets/icons/php.svg" alt="" width="36" height="36" loading="lazy">PHP</li>
+                <li class="card" data-reveal style="--d:0.04s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Laravel</li>
+                <li class="card" data-reveal style="--d:0.08s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Blade</li>
+                <li class="card" data-reveal style="--d:0.12s"><img src="../assets/icons/tailwindcss.svg" alt="" width="36" height="36" loading="lazy">Tailwind CSS</li>
+                <li class="card" data-reveal style="--d:0.16s"><img src="../assets/icons/javascript.svg" alt="" width="36" height="36" loading="lazy">JavaScript</li>
+                <li class="card" data-reveal style="--d:0.20s"><img src="../assets/icons/vitejs.svg" alt="" width="36" height="36" loading="lazy">Vite</li>
+                <li class="card" data-reveal style="--d:0.24s"><img src="../assets/icons/pest.svg" alt="" width="36" height="36" loading="lazy">Pest</li>
+            </ul>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// screens</div>
+            <h2 data-reveal style="--d:.06s">Gallery</h2>
+            <div class="gallery">
+                <figure data-reveal data-zoom><div class="window"><img src="../assets/projects/09-kelulusan-pengurus.png" alt="Manager approval screen" loading="lazy"></div><figcaption>Manager approvals: team requests waiting for a decision</figcaption></figure>
+                <figure data-reveal data-zoom style="--d:.06s"><div class="window"><img src="../assets/projects/14a-payroll.png" alt="Payroll run screen" loading="lazy"></div><figcaption>Payroll run with sign-off status</figcaption></figure>
+                <figure data-reveal data-zoom><div class="window"><img src="../assets/projects/06b-ot-borang-permohonan.png" alt="Overtime request form" loading="lazy"></div><figcaption>OT request, laid out like the paper form</figcaption></figure>
+                <figure data-reveal data-zoom style="--d:.06s"><div class="window"><img src="../assets/projects/02b-dashboard-hr.png" alt="HR dashboard" loading="lazy"></div><figcaption>HR dashboard</figcaption></figure>
+            </div>
+        </section>
+
+        <a href="access-control.html" class="card next" data-reveal>
+            <small>Next project →</small>
+            <h2>Visitor Access Control <span class="arrow">→</span></h2>
+        </a>
+
+        <footer class="footer">
+            <span>© 2026 Aiman Zin</span>
+            <a href="../index.html">← Back to portfolio</a>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="../assets/js/project.js"></script>
+</body>
+</html>

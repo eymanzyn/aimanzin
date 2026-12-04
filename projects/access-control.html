@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Access Control — Aiman Zin</title>
+    <meta name="description" content="Case study: time-limited QR visitor passes, gate scanning and full scan logs, built with Laravel, Inertia and Vue.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/project.css">
+</head>
+<body style="--accent: var(--cyan)">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <nav class="nav">
+            <a href="../index.html" class="nav__logo"><i></i>aiman.dev</a>
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <header class="p-hero">
+            <a href="../index.html#work" class="back" data-reveal>← All projects</a>
+            <div class="label" data-reveal>// case study 02 · security</div>
+            <h1 data-reveal style="--d:.06s">Visitor <span class="grad-text">Access Control</span></h1>
+            <p class="lead" data-reveal style="--d:.12s">
+                Visitors get a <strong>time-limited QR pass</strong> they can save or send on WhatsApp. Guards scan them in and out
+                at the gate. <strong>Every scan is logged</strong>, including the ones that are turned away.
+            </p>
+            <dl class="meta" data-reveal style="--d:.18s">
+                <div><dt>Role</dt><dd>Full-stack developer</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Type</dt><dd>Security / operations</dd></div>
+                <div><dt>Stack</dt><dd>Laravel 13 · Inertia · Vue 3</dd></div>
+            </dl>
+            <div class="cover" data-reveal style="--d:.24s">
+                <div class="window">
+                    <div class="window__bar"><i></i><i></i><i></i><span>access-control — home</span></div>
+                    <img src="../assets/projects/acs-1.png" alt="Visitor access control landing page">
+                </div>
+            </div>
+        </header>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// overview</div>
+                <h2>A gate that knows who's expected</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.08s">
+                <p>A paper visitor book can't tell a guard whether someone is expected, whether their visit is still valid, or whether they have already left. This system can.</p>
+                <p>Staff register visitors ahead of time, or visitors register themselves at the counter. Each visitor gets a pass that only works inside their visit window. The guard sees <strong>a clear allow or deny, with the reason</strong>, the moment the pass is scanned.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// who uses it</div>
+            <h2 data-reveal style="--d:.06s">Roles</h2>
+            <div class="grid-3">
+                <div class="card feature" data-reveal><div class="ico">◎</div><h3>Staff (hosts)</h3><p>Create visits, register a whole group in one form, and cancel visits that are no longer needed.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">⛨</div><h3>Guards</h3><p>Scan passes, approve or reject visitors who registered at the counter, check people out by hand, and view the scan log.</p></div>
+                <div class="card feature" data-reveal style="--d:.12s"><div class="ico">★</div><h3>Admin</h3><p>Manage users, hosts and registration points. Each point is a counter poster with its own token, which can be regenerated.</p></div>
+            </div>
+            <p class="prose" data-reveal style="margin-top:20px;font-size:.95rem">Visitors never need an account. Their pass page hides their phone number, email and IC.</p>
+        </section>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// flow</div>
+                <h2>From invite to check-out</h2>
+            </div>
+            <ol class="steps">
+                <li class="card" data-reveal><h3>Register</h3><p>A staff member creates the visit, or the visitor scans a counter poster and registers. Counter registrations wait for a guard to approve them.</p></li>
+                <li class="card" data-reveal style="--d:.05s"><h3>Generate the pass</h3><p>The server creates the QR code. The browser then draws it onto a 1080px pass card image.</p></li>
+                <li class="card" data-reveal style="--d:.1s"><h3>Share on WhatsApp</h3><p>The pass goes out through the phone's native share sheet. If that isn't available, the image downloads and a WhatsApp chat opens instead.</p></li>
+                <li class="card" data-reveal style="--d:.15s"><h3>Scan at the gate</h3><p>The guard scans with the device camera or a USB scanner, or types the 8-character code.</p></li>
+                <li class="card" data-reveal style="--d:.2s"><h3>Check in, check out, log</h3><p>Every attempt is written to the scan log with the guard, the result and, for denials, the reason.</p></li>
+            </ol>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// technical highlights</div>
+            <h2 data-reveal style="--d:.06s">The interesting parts</h2>
+            <div class="grid-2">
+                <div class="card hl" data-reveal>
+                    <span class="tag">rules</span>
+                    <h3>One pass, one visit</h3>
+                    <p>A pass allows one entry and one exit, and only inside its visit window. "Expired" is never stored; it is worked out at scan time. Exit is always allowed once someone is inside, even if their window has closed, so nobody gets stuck at the gate. A second scan after check-out is denied.</p>
+<pre><span class="t-k">match</span> (true) {
+  outside window  <span class="t-k">=></span> <span class="t-v">deny</span>(<span class="t-s">"expired"</span>),
+  not checked in  <span class="t-k">=></span> <span class="t-f">checkIn</span>(),
+  inside          <span class="t-k">=></span> <span class="t-f">checkOut</span>(),
+  checked out     <span class="t-k">=></span> <span class="t-v">deny</span>(<span class="t-s">"already used"</span>),
+}</pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">concurrency</span>
+                    <h3>Race-safe scanning</h3>
+                    <p>Scans, approvals, rejections and check-outs each run inside a database transaction that locks the visit row. Two guards scanning the same pass at the same moment can't both check the visitor in.</p>
+                </div>
+                <div class="card hl" data-reveal>
+                    <span class="tag">ux</span>
+                    <h3>Forgiving pass lookup</h3>
+                    <p>Scanners don't all behave the same, so the lookup accepts a raw token, a full pass URL, or a manual code typed with spaces or dashes. The manual code leaves out characters that look alike (0/O, 1/I/L), so guards don't misread it.</p>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">cost · security</span>
+                    <h3>Free WhatsApp delivery, hardened public pages</h3>
+                    <p>The pass image is drawn on the visitor's phone and shared through the native share sheet, so no WhatsApp API is needed and messaging costs nothing. Public pages are rate-limited per IP and send security headers. Staff logins support 2FA and passkeys.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// by the numbers</div>
+            <h2 data-reveal style="--d:.06s">Scale</h2>
+            <div class="stats">
+                <div class="card stat" data-reveal><strong data-count="46">0</strong><span>Vue pages</span></div>
+                <div class="card stat" data-reveal style="--d:.06s"><strong data-count="37">0</strong><span>Application routes</span></div>
+                <div class="card stat" data-reveal style="--d:.12s"><strong data-count="7">0</strong><span>Distinct denial reasons at the gate</span></div>
+                <div class="card stat" data-reveal style="--d:.18s"><strong data-count="3">0</strong><span>Ways to scan: camera, USB, manual code</span></div>
+            </div>
+            <h3 class="tech-title" data-reveal>Technologies used</h3>
+            <ul class="tech">
+                <li class="card" data-reveal style="--d:0.00s"><img src="../assets/icons/php.svg" alt="" width="36" height="36" loading="lazy">PHP</li>
+                <li class="card" data-reveal style="--d:0.04s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Laravel</li>
+                <li class="card" data-reveal style="--d:0.08s"><img src="../assets/icons/inertia.svg" alt="" width="36" height="36" loading="lazy">Inertia.js</li>
+                <li class="card" data-reveal style="--d:0.12s"><img src="../assets/icons/vuejs.svg" alt="" width="36" height="36" loading="lazy">Vue.js</li>
+                <li class="card" data-reveal style="--d:0.16s"><img src="../assets/icons/typescript.svg" alt="" width="36" height="36" loading="lazy">TypeScript</li>
+                <li class="card" data-reveal style="--d:0.20s"><img src="../assets/icons/tailwindcss.svg" alt="" width="36" height="36" loading="lazy">Tailwind CSS</li>
+                <li class="card" data-reveal style="--d:0.24s"><img src="../assets/icons/vitejs.svg" alt="" width="36" height="36" loading="lazy">Vite</li>
+                <li class="card" data-reveal style="--d:0.28s"><img src="../assets/icons/qrcode.svg" alt="" width="36" height="36" loading="lazy">QR codes</li>
+                <li class="card" data-reveal style="--d:0.32s"><img src="../assets/icons/shield.svg" alt="" width="36" height="36" loading="lazy">2FA & Passkeys</li>
+                <li class="card" data-reveal style="--d:0.36s"><img src="../assets/icons/gitlab.svg" alt="" width="36" height="36" loading="lazy">GitLab</li>
+                <li class="card" data-reveal style="--d:0.40s"><img src="../assets/icons/git.svg" alt="" width="36" height="36" loading="lazy">Git</li>
+            </ul>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// screens</div>
+            <h2 data-reveal style="--d:.06s">Gallery</h2>
+            <div class="gallery">
+                <figure data-reveal data-zoom><div class="window"><img src="../assets/projects/acs-1.png" alt="Access control landing page" loading="lazy"></div><figcaption>Landing page</figcaption></figure>
+                <figure data-reveal data-zoom style="--d:.06s"><div class="window"><img src="../assets/projects/acs-2.png" alt="Visitor self-registration flow" loading="lazy"></div><figcaption>Visitor self-registration at the counter</figcaption></figure>
+            </div>
+        </section>
+
+        <a href="smbp.html" class="card next" data-reveal>
+            <small>Next project →</small>
+            <h2>SMBP Enhancement <span class="arrow">→</span></h2>
+        </a>
+
+        <footer class="footer">
+            <span>© 2026 Aiman Zin</span>
+            <a href="../index.html">← Back to portfolio</a>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="../assets/js/project.js"></script>
+</body>
+</html>

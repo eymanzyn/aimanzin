@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takaful Hibah Calculator — Aiman Zin</title>
+    <meta name="description" content="Case study: Malay-language Takaful hibah calculators with live contribution and benefit figures, in plain HTML, CSS and JavaScript.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/project.css">
+</head>
+<body style="--accent: var(--cyan)">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <nav class="nav">
+            <a href="../index.html" class="nav__logo"><i></i>aiman.dev</a>
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <header class="p-hero">
+            <a href="../index.html#work" class="back" data-reveal>← All projects</a>
+            <div class="label" data-reveal>// case study 04 · freelance</div>
+            <h1 data-reveal style="--d:.06s">Takaful Hibah <span class="grad-text">Calculator</span></h1>
+            <p class="lead" data-reveal style="--d:.12s">
+                Two Malay-language calculators for a Takaful hibah plan. Pick a coverage term and ages, and the
+                <strong>monthly contribution and benefits update instantly</strong>. No backend, no framework, and no rounding errors.
+            </p>
+            <dl class="meta" data-reveal style="--d:.18s">
+                <div><dt>Role</dt><dd>Freelance developer</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Type</dt><dd>Client microsite</dd></div>
+                <div><dt>Stack</dt><dd>HTML · CSS · vanilla JS</dd></div>
+            </dl>
+            <div class="cover" data-reveal style="--d:.24s">
+                <div class="window">
+                    <div class="window__bar"><i></i><i></i><i></i><span>kalkulator hibah — pasangan</span></div>
+                    <img src="../assets/projects/takaful-1.png" alt="Takaful hibah couple calculator">
+                </div>
+            </div>
+        </header>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// overview</div>
+                <h2>Answer "how much per month?" in seconds</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.08s">
+                <p>The first thing people ask about a hibah plan is how much it costs each month. These calculators answer that on the spot, on a phone, without anyone looking up a rate table.</p>
+                <p>The site is all static files, written in plain HTML, CSS and JavaScript. It loads fast anywhere and deploys to GitHub Pages automatically on every push.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// two calculators</div>
+            <h2 data-reveal style="--d:.06s">What's inside</h2>
+            <div class="grid-2">
+                <div class="card feature" data-reveal><div class="ico">♥</div><h3>Hibah Pasangan (couple)</h3><p>Covers death from any cause and total permanent disability, RM 400,000 per couple. Shows separate contributions for husband and wife, a combined total, and the RM 200,000 benefit for each person.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">×4</div><h3>Hibah Berganda (illness)</h3><p>A single-person plan with five coverage tiers from RM 50k to RM 250k. Benefits multiply 1× to 4× depending on the illness, and the page lists which illnesses qualify.</p></div>
+            </div>
+        </section>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// how it works</div>
+                <h2>From inputs to figures</h2>
+            </div>
+            <ol class="steps">
+                <li class="card" data-reveal><h3>Choose a term</h3><p>Pick a 10 or 20 year term. The 20-year term allows ages up to 60, and the 10-year term up to 65.</p></li>
+                <li class="card" data-reveal style="--d:.05s"><h3>Set the ages</h3><p>Use a dropdown or the +/− steppers. Ages past the term's limit are disabled, so an invalid age can't be picked.</p></li>
+                <li class="card" data-reveal style="--d:.1s"><h3>Look up the rate</h3><p>The rate comes from a table covering ages 17 to 65 for each term and gender. The illness plan uses 5-year age bands instead.</p></li>
+                <li class="card" data-reveal style="--d:.15s"><h3>Show the result</h3><p>Contributions and benefits count up to their new values, and screen readers announce the final figures.</p></li>
+            </ol>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// technical highlights</div>
+            <h2 data-reveal style="--d:.06s">Small site, careful details</h2>
+            <div class="grid-2">
+                <div class="card hl" data-reveal>
+                    <span class="tag">money</span>
+                    <h3>Exact totals, no floating-point drift</h3>
+                    <p>Floating-point math can turn RM 45.10 + RM 38.20 into 83.30000000000001. The couple total is added up in cents first, then converted back to ringgit.</p>
+<pre>total = (<span class="t-f">round</span>(m <span class="t-k">*</span> <span class="t-v">100</span>) <span class="t-k">+</span> <span class="t-f">round</span>(f <span class="t-k">*</span> <span class="t-v">100</span>)) <span class="t-k">/</span> <span class="t-v">100</span></pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">validation</span>
+                    <h3>Invalid states can't happen</h3>
+                    <p>When the term changes, ages past its limit are disabled in the dropdown and the steppers stop at the limit. If a value is still out of range, the field is marked invalid and a Malay error message is read out through a live region.</p>
+                </div>
+                <div class="card hl" data-reveal>
+                    <span class="tag">accessibility</span>
+                    <h3>Animated numbers that screen readers can still read</h3>
+                    <p>The count-up animation is hidden from assistive tech, and a visually hidden copy holds the final value. If the visitor turns on reduced motion, even while the page is open, running animations stop immediately.</p>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">delivery</span>
+                    <h3>Push to deploy</h3>
+                    <p>A GitHub Actions workflow publishes the static site to GitHub Pages on every push to main, so the client always sees the latest version without any manual upload.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// by the numbers</div>
+            <h2 data-reveal style="--d:.06s">Scale</h2>
+            <div class="stats">
+                <div class="card stat" data-reveal><strong data-count="2">0</strong><span>Calculators</span></div>
+                <div class="card stat" data-reveal style="--d:.06s"><strong data-count="49">0</strong><span>Ages in the couple rate table (17–65)</span></div>
+                <div class="card stat" data-reveal style="--d:.12s"><strong data-count="5">0</strong><span>Coverage tiers on the illness plan</span></div>
+                <div class="card stat" data-reveal style="--d:.18s"><strong data-count="0">0</strong><span>Frameworks or dependencies at runtime</span></div>
+            </div>
+            <h3 class="tech-title" data-reveal>Technologies used</h3>
+            <ul class="tech">
+                <li class="card" data-reveal style="--d:0.00s"><img src="../assets/icons/html5.svg" alt="" width="36" height="36" loading="lazy">HTML5</li>
+                <li class="card" data-reveal style="--d:0.04s"><img src="../assets/icons/css3.svg" alt="" width="36" height="36" loading="lazy">CSS3</li>
+                <li class="card" data-reveal style="--d:0.08s"><img src="../assets/icons/javascript.svg" alt="" width="36" height="36" loading="lazy">JavaScript</li>
+                <li class="card" data-reveal style="--d:0.12s"><img src="../assets/icons/githubactions.svg" alt="" width="36" height="36" loading="lazy">GitHub Actions</li>
+                <li class="card" data-reveal style="--d:0.16s"><img src="../assets/icons/github.svg" alt="" width="36" height="36" loading="lazy">GitHub Pages</li>
+                <li class="card" data-reveal style="--d:0.20s"><img src="../assets/icons/git.svg" alt="" width="36" height="36" loading="lazy">Git</li>
+            </ul>
+        </section>
+
+        <a href="netsmart-hr.html" class="card next" data-reveal>
+            <small>Back to the start →</small>
+            <h2>NetSmart HR System <span class="arrow">→</span></h2>
+        </a>
+
+        <footer class="footer">
+            <span>© 2026 Aiman Zin</span>
+            <a href="../index.html">← Back to portfolio</a>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="../assets/js/project.js"></script>
+</body>
+</html>

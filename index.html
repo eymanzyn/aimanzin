@@ -222,55 +222,65 @@
         }
         .card:hover::before, .card:hover::after { opacity: 1; }
 
-        /* ---------- Projects bento ---------- */
-        .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-        .p-card { display: flex; flex-direction: column; }
-        .p-card--hr { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.25fr; }
-        .p-card--acs, .p-card--smbp { grid-column: span 3; }
-        .p-card--tk, .p-card--cw { grid-column: span 3; }
-        .p-body { position: relative; z-index: 1; padding: 28px; display: flex; flex-direction: column; }
-        .p-meta { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.74rem; color: var(--dim); margin-bottom: 16px; }
-        .p-meta .tag { color: var(--cyan); border: 1px solid rgb(63 216 240 / 0.25); background: rgb(63 216 240 / 0.07); padding: 3px 8px; border-radius: 6px; }
-        .p-card h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 10px; }
-        .p-card--hr h3 { font-size: 2rem; }
-        .p-card p { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
-        .p-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
-        .p-list li { display: flex; gap: 10px; font-size: 0.9rem; color: #b9bec7; }
-        .p-list li::before { content: "→"; color: var(--violet); font-family: var(--mono); }
-        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-        .chip { font-family: var(--mono); font-size: 0.72rem; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border); background: rgb(255 255 255 / 0.03); color: var(--muted); }
-
-        .p-visual { position: relative; z-index: 1; overflow: hidden; min-height: 240px; }
-        .p-card--hr .p-visual { padding: 32px 0 0 8px; min-height: 380px; }
-        .p-card:not(.p-card--hr) .p-visual { margin: 0 28px; border-radius: 12px 12px 0 0; height: 260px; border: 1px solid var(--border); border-bottom: 0; background: var(--bg-2); }
-        .p-card:not(.p-card--hr) .p-body { padding-top: 22px; }
-        .shot {
-            position: absolute; inset: 32px -40px 0 8px; border-radius: 12px 0 0 0; overflow: hidden; border: 1px solid var(--border-2); border-right: 0; border-bottom: 0;
-            box-shadow: -20px 0 60px -20px rgb(0 0 0 / 0.9); transform: perspective(1400px) rotateY(-8deg) rotateX(4deg) translateX(10px); transform-origin: left center;
-            transition: transform 0.8s var(--ease);
+        /* ---------- Work list ---------- */
+        :root { --l-php: #7b86c4; --l-blade: #f7523f; --l-vue: #41b883; --l-ts: #3178c6; --l-js: #f1e05a; --l-css: #9a6bdc; --l-html: #e34c26; }
+        .work-list { border-top: 1px solid var(--border); }
+        .w-row {
+            position: relative; display: grid; grid-template-columns: 64px 1fr 170px; gap: 24px; padding: 36px 12px;
+            border-bottom: 1px solid var(--border); isolation: isolate;
         }
-        .p-card--hr:hover .shot { transform: perspective(1400px) rotateY(0) rotateX(0) translateX(0); }
-        .slides { position: absolute; inset: 0; }
-        .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 0.9s ease, transform 4s ease; transform: scale(1.03); }
-        .slide.is-active { opacity: 1; transform: scale(1); }
-        .p-card:not(.p-card--hr) .slide { object-position: top center; transition: opacity 0.9s ease, object-position 3s ease-in-out; transform: none; }
-        .p-card:not(.p-card--hr):hover .slide.is-active { object-position: bottom center; }
-        .dots { position: absolute; z-index: 3; left: 20px; bottom: 16px; display: flex; gap: 6px; }
-        .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgb(255 255 255 / 0.25); cursor: pointer; transition: width 0.35s var(--ease), background 0.35s; }
-        .dots button.is-active { width: 22px; background: var(--text); }
+        .w-row::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+            background: linear-gradient(90deg, rgb(139 123 255 / 0.08), rgb(63 216 240 / 0.03) 60%, transparent);
+            transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease);
+        }
+        a.w-row:hover::before { transform: scaleX(1); }
+        .w-num { font-family: var(--mono); font-size: 0.85rem; color: var(--dim); padding-top: 12px; transition: color 0.3s; }
+        a.w-row:hover .w-num { color: var(--cyan); }
+        .w-row h3 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.8vw, 2.7rem); line-height: 1.08; letter-spacing: -0.04em; font-weight: 600; transition: transform 0.6s var(--ease); }
+        a.w-row:hover h3 { transform: translateX(10px); }
+        .w-row p { margin: 0; max-width: 38rem; color: var(--muted); font-size: 0.98rem; }
+        .w-thumb { display: none; }
+        .langbar { display: flex; gap: 3px; height: 8px; max-width: 520px; margin: 22px 0 12px; border-radius: 99px; overflow: hidden; background: rgb(255 255 255 / 0.04); }
+        .langbar i { flex: var(--g) 1 0px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + 0.35s + var(--li, 0) * 0.12s); }
+        [data-reveal].in .langbar i { transform: none; }
+        .langs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; font-size: 0.82rem; color: var(--muted); }
+        .langs li { display: flex; align-items: center; gap: 7px; }
+        .langs b { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+        .langs span { font-family: var(--mono); font-size: 0.74rem; color: var(--dim); }
+        .langs img { width: 15px; height: 15px; object-fit: contain; margin-left: -2px; }
+        .w-row .chip { display: inline-flex; align-items: center; gap: 6px; }
+        .w-row .chip img { width: 14px; height: 14px; object-fit: contain; }
+        .w-note { margin-top: 14px; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
+        .w-row .chips { margin-top: 20px; }
+        .w-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; text-align: right; }
+        .w-side .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--cyan); border: 1px solid rgb(63 216 240 / 0.25); background: rgb(63 216 240 / 0.07); padding: 3px 8px; border-radius: 6px; }
+        .w-side .mono { font-size: 0.78rem; color: var(--dim); }
+        .w-arrow { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border-2); font-size: 1.2rem; transition: transform 0.5s var(--ease), background 0.3s, color 0.3s, border-color 0.3s; }
+        a.w-row:hover .w-arrow { transform: rotate(-45deg); background: var(--text); color: var(--bg); border-color: var(--text); }
+        .w-soon { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
 
-        /* SMBP terminal */
-        .term { position: absolute; inset: 0; padding: 18px 20px; background: #0a0c0f; }
-        .term pre { margin: 0; font-family: var(--mono); font-size: 0.78rem; line-height: 1.8; color: #c9ced6; white-space: pre-wrap; }
+        /* Floating preview that follows the cursor */
+        .work-preview {
+            position: fixed; left: 0; top: 0; z-index: 40; width: 360px; aspect-ratio: 16 / 10; pointer-events: none;
+            border-radius: 14px; overflow: hidden; border: 1px solid var(--border-2); background: var(--bg-2);
+            box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.95), 0 0 40px -10px rgb(139 123 255 / 0.35);
+            opacity: 0; scale: 0.8; transition: opacity 0.3s ease, scale 0.5s var(--ease); will-change: transform;
+        }
+        .work-preview.show { opacity: 1; scale: 1; }
+        .work-preview > * { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; }
+        .work-preview > .is-active { opacity: 1; }
+        .work-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        .term { padding: 18px 20px; background: #0a0c0f; }
+        .term pre { margin: 0; font-family: var(--mono); font-size: 0.74rem; line-height: 1.8; color: #c9ced6; white-space: pre-wrap; }
         .term .y { color: #ffcb8b; } .term .g { color: var(--green); }
-
-        /* Coway visual */
-        .cw-visual { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, rgb(63 216 240 / 0.25), transparent 60%), var(--bg-2); }
+        .cw-visual { display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, rgb(63 216 240 / 0.25), transparent 60%), var(--bg-2); overflow: hidden; }
         .ring { position: absolute; border-radius: 50%; border: 1px solid rgb(63 216 240 / 0.35); animation: ripple 4s ease-out infinite; width: 60px; height: 60px; }
         .ring:nth-child(2) { animation-delay: 1.33s; } .ring:nth-child(3) { animation-delay: 2.66s; }
         @keyframes ripple { from { transform: scale(0.6); opacity: 1; } to { transform: scale(5.5); opacity: 0; } }
         .cw-label { position: relative; font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; }
         .cw-label small { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.08em; color: var(--cyan); margin-top: 4px; }
+        .w-thumb.cw-visual { display: none; }
 
         /* ---------- About ---------- */
         .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 16px; }
@@ -339,9 +349,15 @@
         /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .hero { padding-top: 130px; }
-            .hero__grid, .about, .p-card--hr { grid-template-columns: 1fr; }
-            .p-card--acs, .p-card--smbp, .p-card--tk, .p-card--cw { grid-column: span 6; }
-            .p-card--hr .p-visual { min-height: 260px; }
+            .hero__grid, .about { grid-template-columns: 1fr; }
+            .w-row { grid-template-columns: 1fr; gap: 14px; padding: 30px 4px; }
+            .w-num { padding-top: 0; }
+            .w-thumb { display: block; position: relative; aspect-ratio: 16 / 10; margin-bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+            .w-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+            .w-thumb.cw-visual { display: grid; }
+            .w-side { flex-direction: row; align-items: center; text-align: left; }
+            .w-arrow { width: 42px; height: 42px; margin-left: auto; }
+            .work-preview { display: none; }
             .skills { grid-template-columns: repeat(2, 1fr); }
             .about__photo { min-height: 380px; }
             .float-chip--2 { right: 6px; } .float-chip--1 { left: 6px; }
@@ -352,8 +368,6 @@
             .skills, .stats { grid-template-columns: 1fr; }
             .stat { min-height: 0; flex-direction: row; align-items: baseline; gap: 14px; }
             .code { font-size: 0.74rem; min-height: 290px; padding: 16px; }
-            .p-body { padding: 22px; }
-            .p-card:not(.p-card--hr) .p-visual { margin: 0 22px; height: 200px; }
             .cta { padding: 56px 22px; }
             .section { padding: 90px 0; }
         }
@@ -434,95 +448,99 @@
                 <h2 class="section__title" data-reveal style="--d:.06s">Things I've built</h2>
                 <p class="section__sub" data-reveal style="--d:.12s">From internal business systems to client microsites. Each one used by real people.</p>
 
-                <div class="bento">
-                    <!-- HR -->
-                    <article class="card p-card p-card--hr" data-reveal>
-                        <div class="p-body">
-                            <div class="p-meta"><span class="tag">featured</span><span>full system · 2026</span></div>
+                <div class="work-list" id="workList">
+                    <a class="w-row" href="projects/netsmart-hr.html" data-preview="hr" data-reveal>
+                        <span class="w-num">01</span>
+                        <div>
+                            <div class="w-thumb"><img src="assets/projects/02b-dashboard-hr.png" alt="" loading="lazy"></div>
                             <h3>NetSmart HR System</h3>
-                            <p>A complete HR portal covering leave, claims, overtime and payroll, with four role-based portals for Staff, Manager, HR and CEO.</p>
-                            <ul class="p-list">
-                                <li>Multi-level approvals; rejected medical leave becomes unpaid leave</li>
-                                <li>OT claims at 1.5× / 2× / 3× rates, printed in the paper form layout</li>
-                                <li>Payroll run with CEO approval and bank file export</li>
+                            <p>Leave, claims, overtime and payroll in one portal, with four role-based views and a CEO-approved bank file at the end.</p>
+                            <div class="langbar" role="img" aria-label="Languages: PHP 64.4%, Blade 27.0%, CSS 5.9%, JavaScript 2.7%">
+                                <i style="--g:64.4;--c:var(--l-php);--li:0"></i><i style="--g:27;--c:var(--l-blade);--li:1"></i><i style="--g:5.9;--c:var(--l-css);--li:2"></i><i style="--g:2.7;--c:var(--l-js);--li:3"></i>
+                            </div>
+                            <ul class="langs" aria-hidden="true">
+                                <li><b style="--c:var(--l-php)"></b><img src="assets/icons/php.svg" alt="" width="15" height="15">PHP <span>64.4%</span></li><li><b style="--c:var(--l-blade)"></b><img src="assets/icons/laravel.svg" alt="" width="15" height="15">Blade <span>27.0%</span></li><li><b style="--c:var(--l-css)"></b><img src="assets/icons/css3.svg" alt="" width="15" height="15">CSS <span>5.9%</span></li><li><b style="--c:var(--l-js)"></b><img src="assets/icons/javascript.svg" alt="" width="15" height="15">JavaScript <span>2.7%</span></li>
                             </ul>
-                            <div class="chips"><span class="chip">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">Tailwind 4</span><span class="chip">MySQL</span></div>
                         </div>
-                        <div class="p-visual">
-                            <div class="shot">
-                                <div class="slides" data-interval="3200">
-                                    <img src="assets/projects/02b-dashboard-hr.png" alt="NetSmart HR dashboard" class="slide is-active" loading="lazy">
-                                    <img src="assets/projects/09-kelulusan-pengurus.png" alt="Manager approval screen" class="slide" loading="lazy">
-                                    <img src="assets/projects/14a-payroll.png" alt="Payroll run screen" class="slide" loading="lazy">
-                                    <img src="assets/projects/06b-ot-borang-permohonan.png" alt="Overtime request form" class="slide" loading="lazy">
-                                </div>
-                            </div>
-                            <div class="dots"></div>
-                        </div>
-                    </article>
+                        <div class="w-side"><span class="tag">featured</span><span class="mono">Laravel 13 · 2026</span><span class="w-arrow">→</span></div>
+                    </a>
 
-                    <!-- ACS -->
-                    <article class="card p-card p-card--acs" data-reveal>
-                        <div class="p-body" style="padding-bottom:22px">
-                            <div class="p-meta"><span class="tag">security</span><span>qr · whatsapp</span></div>
+                    <a class="w-row" href="projects/access-control.html" data-preview="acs" data-reveal>
+                        <span class="w-num">02</span>
+                        <div>
+                            <div class="w-thumb"><img src="assets/projects/acs-1.png" alt="" loading="lazy"></div>
                             <h3>Visitor Access Control</h3>
-                            <p>Time-limited QR passes sent on WhatsApp. Guards scan visitors in and out at the gate, and every scan is logged.</p>
-                        </div>
-                        <div class="p-visual">
-                            <div class="slides" data-interval="3600">
-                                <img src="assets/projects/acs-1.png" alt="Visitor access control landing page" class="slide is-active" loading="lazy">
-                                <img src="assets/projects/acs-2.png" alt="Visitor self-registration flow" class="slide" loading="lazy">
+                            <p>Time-limited QR passes shared on WhatsApp. Guards scan visitors in and out at the gate, and every scan is logged.</p>
+                            <div class="langbar" role="img" aria-label="Languages: Vue 59.4%, PHP 32.4%, TypeScript 7.0%, other 1.2%">
+                                <i style="--g:59.4;--c:var(--l-vue);--li:0"></i><i style="--g:32.4;--c:var(--l-php);--li:1"></i><i style="--g:7;--c:var(--l-ts);--li:2"></i><i style="--g:1.2;--c:var(--dim);--li:3"></i>
                             </div>
+                            <ul class="langs" aria-hidden="true">
+                                <li><b style="--c:var(--l-vue)"></b><img src="assets/icons/vuejs.svg" alt="" width="15" height="15">Vue <span>59.4%</span></li><li><b style="--c:var(--l-php)"></b><img src="assets/icons/php.svg" alt="" width="15" height="15">PHP <span>32.4%</span></li><li><b style="--c:var(--l-ts)"></b><img src="assets/icons/typescript.svg" alt="" width="15" height="15">TypeScript <span>7.0%</span></li><li><b style="--c:var(--dim)"></b>Other <span>1.2%</span></li>
+                            </ul>
                         </div>
-                        <div class="p-body"><div class="chips"><span class="chip">Laravel 13</span><span class="chip">Inertia</span><span class="chip">Vue 3</span><span class="chip">TypeScript</span></div></div>
-                    </article>
+                        <div class="w-side"><span class="tag">security</span><span class="mono">Inertia · Vue 3 · 2026</span><span class="w-arrow">→</span></div>
+                    </a>
 
-                    <!-- SMBP -->
-                    <article class="card p-card p-card--smbp" data-reveal style="--d:.08s">
-                        <div class="p-body" style="padding-bottom:22px">
-                            <div class="p-meta"><span class="tag">team</span><span>enhancement · gitlab</span></div>
+                    <a class="w-row" href="projects/smbp.html" data-preview="smbp" data-reveal>
+                        <span class="w-num">03</span>
+                        <div>
+                            <div class="w-thumb term"><pre>$ git log --author=aiman --oneline
+<span class="y">429086d</span> search ahli di login page
+<span class="y">a13f074</span> add daerah/kumpulan filter
+<span class="g">✓ merged into main</span></pre></div>
                             <h3>SMBP Enhancement</h3>
-                            <p>Shipped features and fixes to <em>Sistem Maklumat Bersepadu Pengakap</em>, a national scout membership system.</p>
+                            <p>Features and fixes for <em>Sistem Maklumat Bersepadu Pengakap</em>, the national scout membership system, shipped through GitLab merge requests.</p>
+                            <div class="langbar" role="img" aria-label="Languages: Blade 57.8%, PHP 42.1%">
+                                <i style="--g:57.8;--c:var(--l-blade);--li:0"></i><i style="--g:42.1;--c:var(--l-php);--li:1"></i>
+                            </div>
+                            <ul class="langs" aria-hidden="true">
+                                <li><b style="--c:var(--l-blade)"></b><img src="assets/icons/laravel.svg" alt="" width="15" height="15">Blade <span>57.8%</span></li><li><b style="--c:var(--l-php)"></b><img src="assets/icons/php.svg" alt="" width="15" height="15">PHP <span>42.1%</span></li>
+                            </ul>
                         </div>
-                        <div class="p-visual">
-                            <div class="term"><pre class="js-term" data-lines='[
-"$ git log --author=aiman --oneline",
-"<y>429086d</y> search ahli di login page",
-"<y>a13f074</y> add daerah/kumpulan filter",
-"<y>08e2517</y> payment flow",
-"<y>5085b6f</y> search ID interface",
-"<y>804009e</y> fix time zone",
-"<y>73ab328</y> hide bayar for inactive members",
-"<g>✓ merged into main</g>"]'></pre></div>
-                        </div>
-                        <div class="p-body"><div class="chips"><span class="chip">Laravel</span><span class="chip">Vue 3</span><span class="chip">Chart.js</span><span class="chip">GitLab</span></div></div>
-                    </article>
+                        <div class="w-side"><span class="tag">team</span><span class="mono">Laravel · GitLab · 2026</span><span class="w-arrow">→</span></div>
+                    </a>
 
-                    <!-- Takaful -->
-                    <article class="card p-card p-card--tk" data-reveal>
-                        <div class="p-body" style="padding-bottom:22px">
-                            <div class="p-meta"><span class="tag">microsite</span><span>calculator</span></div>
+                    <a class="w-row" href="projects/takaful-hibah.html" data-preview="tk" data-reveal>
+                        <span class="w-num">04</span>
+                        <div>
+                            <div class="w-thumb"><img src="assets/projects/takaful-1.png" alt="" loading="lazy"></div>
                             <h3>Takaful Hibah Calculator</h3>
-                            <p>Couples pick a coverage term and ages, and monthly contributions and benefits update live.</p>
+                            <p>Pick a coverage term and ages, and monthly contributions and benefits update instantly. Plain HTML, CSS and JavaScript, with no framework.</p>
+                            <div class="langbar" role="img" aria-label="Languages: CSS 41.7%, HTML 30.5%, JavaScript 27.7%">
+                                <i style="--g:41.7;--c:var(--l-css);--li:0"></i><i style="--g:30.5;--c:var(--l-html);--li:1"></i><i style="--g:27.7;--c:var(--l-js);--li:2"></i>
+                            </div>
+                            <ul class="langs" aria-hidden="true">
+                                <li><b style="--c:var(--l-css)"></b><img src="assets/icons/css3.svg" alt="" width="15" height="15">CSS <span>41.7%</span></li><li><b style="--c:var(--l-html)"></b><img src="assets/icons/html5.svg" alt="" width="15" height="15">HTML <span>30.5%</span></li><li><b style="--c:var(--l-js)"></b><img src="assets/icons/javascript.svg" alt="" width="15" height="15">JavaScript <span>27.7%</span></li>
+                            </ul>
                         </div>
-                        <div class="p-visual">
-                            <div class="slides"><img src="assets/projects/takaful-1.png" alt="Takaful hibah couple calculator" class="slide is-active" loading="lazy"></div>
-                        </div>
-                        <div class="p-body"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
-                    </article>
+                        <div class="w-side"><span class="tag">microsite</span><span class="mono">Static site · 2026</span><span class="w-arrow">→</span></div>
+                    </a>
 
-                    <!-- Coway -->
-                    <article class="card p-card p-card--cw" data-reveal style="--d:.08s">
-                        <div class="p-body" style="padding-bottom:22px">
-                            <div class="p-meta"><span class="tag">landing</span><span>static site</span></div>
+                    <div class="w-row" data-preview="cw" data-reveal>
+                        <span class="w-num">05</span>
+                        <div>
+                            <div class="w-thumb cw-visual"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="cw-label">Coway<small>landing page</small></div></div>
                             <h3>Coway Landing Page</h3>
-                            <p>A responsive landing page showcasing Coway products, built for fast loading on mobile.</p>
+                            <p>A responsive landing page showcasing Coway products, built to load fast on mobile.</p>
+                            <div class="chips"><span class="chip"><img src="assets/icons/html5.svg" alt="" width="14" height="14">HTML</span><span class="chip"><img src="assets/icons/tailwindcss.svg" alt="" width="14" height="14">Tailwind</span><span class="chip"><img src="assets/icons/javascript.svg" alt="" width="14" height="14">JavaScript</span></div>
                         </div>
-                        <div class="p-visual">
-                            <div class="cw-visual"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="cw-label">Coway<small>landing page</small></div></div>
-                        </div>
-                        <div class="p-body"><div class="chips"><span class="chip">HTML</span><span class="chip">Tailwind</span><span class="chip">JavaScript</span></div></div>
-                    </article>
+                        <div class="w-side"><span class="tag">landing</span><span class="w-soon">case study soon</span></div>
+                    </div>
+                </div>
+                <p class="w-note" data-reveal>Language share measured from each project's own source files, excluding vendor and generated code.</p>
+
+                <div class="work-preview" id="workPreview" aria-hidden="true">
+                    <img data-key="hr" src="assets/projects/02b-dashboard-hr.png" alt="" loading="lazy">
+                    <img data-key="acs" src="assets/projects/acs-1.png" alt="" loading="lazy">
+                    <div data-key="smbp" class="term"><pre>$ git log --author=aiman --oneline
+<span class="y">f9998dc</span> admin login lockout
+<span class="y">429086d</span> search ahli di login page
+<span class="y">a13f074</span> add daerah/kumpulan filter
+<span class="y">10697a6</span> carta laporan
+<span class="y">804009e</span> fix time zone
+<span class="g">✓ merged into main</span></pre></div>
+                    <img data-key="tk" src="assets/projects/takaful-1.png" alt="" loading="lazy">
+                    <div data-key="cw" class="cw-visual"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="cw-label">Coway<small>landing page</small></div></div>
                 </div>
             </div>
         </section>
@@ -787,48 +805,35 @@
         }
         }
 
-        // ---------- Slideshows ----------
-        document.querySelectorAll(".slides").forEach((wrap) => {
-            const slides = Array.from(wrap.querySelectorAll(".slide"));
-            if (slides.length < 2) return;
-            const dotsWrap = wrap.closest(".p-visual")?.querySelector(".dots");
-            let i = 0, timer;
-            const dots = dotsWrap ? slides.map((_, n) => {
-                const b = document.createElement("button");
-                b.setAttribute("aria-label", "Show screenshot " + (n + 1));
-                b.addEventListener("click", () => { show(n); start(); });
-                dotsWrap.appendChild(b); return b;
-            }) : [];
-            function show(n) {
-                slides[i].classList.remove("is-active"); dots[i]?.classList.remove("is-active");
-                i = n; slides[i].classList.add("is-active"); dots[i]?.classList.add("is-active");
+        // ---------- Work list: floating preview follows the cursor ----------
+        const preview = document.getElementById("workPreview");
+        if (preview && window.matchMedia("(hover: hover) and (min-width: 901px)").matches && !reduce) {
+            const items = Array.from(preview.children);
+            let tx = 0, ty = 0, x = 0, y = 0, on = false, running = false;
+            function loop() {
+                const dx = tx - x;
+                x += dx * 0.14; y += (ty - y) * 0.14;
+                const rot = Math.max(-10, Math.min(10, dx * 0.06));
+                preview.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+                if (on || Math.abs(dx) > 0.5) requestAnimationFrame(loop); else running = false;
             }
-            function start() { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % slides.length), +wrap.dataset.interval || 3500); }
-            show(0); start();
-            const card = wrap.closest(".card");
-            card.addEventListener("mouseenter", () => clearInterval(timer));
-            card.addEventListener("mouseleave", start);
-        });
-
-        // ---------- SMBP terminal ----------
-        document.querySelectorAll(".js-term").forEach((term) => {
-            const lines = JSON.parse(term.dataset.lines);
-            const render = (t) => t.replace(/<y>(.*?)<\/y>/g, '<span class="y">$1</span>').replace(/<g>(.*?)<\/g>/g, '<span class="g">$1</span>');
-            if (reduce) { term.innerHTML = lines.map(render).join("\n"); return; }
-            function run() {
-                let li = 0, ci = 0; const done = [];
-                (function step() {
-                    if (li >= lines.length) return setTimeout(run, 4000);
-                    const plain = lines[li].replace(/<\/?[yg]>/g, "");
-                    ci++;
-                    term.innerHTML = [...done, ci >= plain.length ? render(lines[li]) : plain.slice(0, ci)].join("\n") + '<span class="caret"></span>';
-                    if (ci >= plain.length) { done.push(render(lines[li])); li++; ci = 0; return setTimeout(step, li === 1 ? 500 : 280); }
-                    setTimeout(step, li === 0 ? 45 : 14);
-                })();
+            function aim(e) {
+                const w = preview.offsetWidth;
+                tx = e.clientX + 28 + w > window.innerWidth ? e.clientX - w - 28 : e.clientX + 28;
+                ty = e.clientY - preview.offsetHeight / 2;
             }
-            const obs = new IntersectionObserver((e) => { if (e[0].isIntersecting) { obs.disconnect(); run(); } }, { threshold: 0.3 });
-            obs.observe(term);
-        });
+            document.querySelectorAll(".w-row[data-preview]").forEach((row) => {
+                row.addEventListener("mouseenter", (e) => {
+                    items.forEach((it) => it.classList.toggle("is-active", it.dataset.key === row.dataset.preview));
+                    aim(e);
+                    if (!on) { x = tx; y = ty; }
+                    on = true; preview.classList.add("show");
+                    if (!running) { running = true; requestAnimationFrame(loop); }
+                });
+                row.addEventListener("mousemove", aim);
+            });
+            document.getElementById("workList").addEventListener("mouseleave", () => { on = false; preview.classList.remove("show"); });
+        }
 
         // ---------- Count up ----------
         const countIO = new IntersectionObserver((entries) => entries.forEach((e) => {

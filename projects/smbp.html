@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMBP Enhancement — Aiman Zin</title>
+    <meta name="description" content="Case study: feature work on SMBP, the national scout membership system, shipped through GitLab merge requests.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/project.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <nav class="nav">
+            <a href="../index.html" class="nav__logo"><i></i>aiman.dev</a>
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <header class="p-hero">
+            <a href="../index.html#work" class="back" data-reveal>← All projects</a>
+            <div class="label" data-reveal>// case study 03 · team</div>
+            <h1 data-reveal style="--d:.06s">SMBP <span class="grad-text">Enhancement</span></h1>
+            <p class="lead" data-reveal style="--d:.12s">
+                Feature work on <strong>Sistem Maklumat Bersepadu Pengakap</strong>, the national scout membership system.
+                Everything shipped through <strong>GitLab merge requests</strong> into a codebase shared by a multi-developer team.
+            </p>
+            <dl class="meta" data-reveal style="--d:.18s">
+                <div><dt>Role</dt><dd>Software developer (team)</dd></div>
+                <div><dt>Period</dt><dd>Jan – Nov 2026</dd></div>
+                <div><dt>Type</dt><dd>Enhancement &amp; maintenance</dd></div>
+                <div><dt>Stack</dt><dd>Laravel · Bootstrap · Chart.js</dd></div>
+            </dl>
+            <div class="cover" data-reveal style="--d:.24s">
+                <div class="window">
+                    <div class="window__bar"><i></i><i></i><i></i><span>proj-smbp — git log</span></div>
+                    <div class="term"><pre class="js-term" data-lines='[
+"$ git log --author=aiman --oneline",
+"<y>f9998dc</y> admin login lockout",
+"<y>429086d</y> search ahli di login page",
+"<y>a13f074</y> add daerah/kumpulan filter",
+"<y>10697a6</y> carta laporan",
+"<y>804009e</y> fix time zone",
+"<y>73ab328</y> hide bayar for inactive members",
+"<g>✓ merged into main via merge request</g>"]'></pre></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="block split">
+            <div data-reveal>
+                <div class="label">// overview</div>
+                <h2>A national system, many hands</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.08s">
+                <p>SMBP runs scout membership across the country. It covers individual, child and group registration, council members at national, state and district level, district and group management, membership fee payments, and membership cards and certificates with QR codes.</p>
+                <p>I joined as an intern and stayed on as a developer. My work went through feature branches and merge requests into a codebase that <strong>several developers</strong> work on at once. That meant small, reviewable changes, each with tests where it mattered.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// my contributions</div>
+            <h2 data-reveal style="--d:.06s">What I shipped</h2>
+            <div class="grid-3">
+                <div class="card feature" data-reveal><div class="ico">⌕</div><h3>Membership check on the login page</h3><p>A public lookup by IC or membership number, so members can check their status without logging in.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">⛶</div><h3>District &amp; group management</h3><p>New screens to manage districts (daerah) and groups (kumpulan), with filters, history and pagination.</p></div>
+                <div class="card feature" data-reveal style="--d:.12s"><div class="ico">▤</div><h3>Report charts</h3><p>Monthly and per-position membership statistics, drawn with Chart.js.</p></div>
+                <div class="card feature" data-reveal><div class="ico">⛨</div><h3>Admin login lockout</h3><p>Admin accounts lock after repeated failed logins, and admins get a page that lists login attempts.</p></div>
+                <div class="card feature" data-reveal style="--d:.06s"><div class="ico">RM</div><h3>Payments &amp; membership numbers</h3><p>The district commissioner payment flow, membership number generation, SenangPay staging, and QR codes on certificates.</p></div>
+                <div class="card feature" data-reveal style="--d:.12s"><div class="ico">✓</div><h3>Fixes that matter</h3><p>Moved the app timezone to Malaysia time, hid payment buttons from people who aren't logged in, and added forgot-password and remember-me.</p></div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// technical highlights</div>
+            <h2 data-reveal style="--d:.06s">A closer look</h2>
+            <div class="grid-2">
+                <div class="card hl" data-reveal>
+                    <span class="tag">public endpoint</span>
+                    <h3>Safe public membership lookup</h3>
+                    <p>People type IC numbers in different ways, so dashes and spaces are stripped from both the input and the stored values before they are compared. The endpoint is rate-limited, only paid and still-active memberships count, and certificate links use signed URLs so they can't be guessed.</p>
+<pre><span class="t-c">// normalise both sides</span>
+<span class="t-f">REPLACE</span>(<span class="t-f">REPLACE</span>(ic, <span class="t-s">'-'</span>, <span class="t-s">''</span>), <span class="t-s">' '</span>, <span class="t-s">''</span>) = :ic
+<span class="t-c">// route</span>
+<span class="t-k">throttle</span>:<span class="t-v">5</span>,<span class="t-v">1</span> · <span class="t-k">signed</span> certificate URLs</pre>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">security</span>
+                    <h3>Login lockout, fully tested</h3>
+                    <p>A dedicated lockout service, a migration, event listeners and an admin page of login attempts. It ships with a 272-line feature test covering lockout, expiry and reset.</p>
+                </div>
+                <div class="card hl" data-reveal>
+                    <span class="tag">feature</span>
+                    <h3>District &amp; group management</h3>
+                    <p>About 1,600 lines across index, filter, history and create views. A 298-line test suite covers the new screens, so later changes don't quietly break them.</p>
+                </div>
+                <div class="card hl" data-reveal style="--d:.06s">
+                    <span class="tag">next</span>
+                    <h3>Rebuilding on a modern stack</h3>
+                    <p>Alongside the production work, I'm rebuilding SMBP on Laravel 13, Inertia, Vue 3, TypeScript and Tailwind 4. It adds real-data chart reports, CSV and Excel exports, fee rates that can be scheduled ahead, an audit trail and English translation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="label" data-reveal>// by the numbers</div>
+            <h2 data-reveal style="--d:.06s">Contribution</h2>
+            <div class="stats">
+                <div class="card stat" data-reveal><strong data-count="72">0</strong><span>Commits authored in production</span></div>
+                <div class="card stat" data-reveal style="--d:.06s"><strong data-count="69">0</strong><span>Merge commits into shared branches</span></div>
+                <div class="card stat" data-reveal style="--d:.12s"><strong data-count="44">0</strong><span>Commits on the modern rebuild</span></div>
+                <div class="card stat" data-reveal style="--d:.18s"><strong data-count="11">0</strong><span>Months on the project</span></div>
+            </div>
+            <h3 class="tech-title" data-reveal>Technologies used</h3>
+            <ul class="tech">
+                <li class="card" data-reveal style="--d:0.00s"><img src="../assets/icons/php.svg" alt="" width="36" height="36" loading="lazy">PHP</li>
+                <li class="card" data-reveal style="--d:0.04s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Laravel</li>
+                <li class="card" data-reveal style="--d:0.08s"><img src="../assets/icons/laravel.svg" alt="" width="36" height="36" loading="lazy">Blade</li>
+                <li class="card" data-reveal style="--d:0.12s"><img src="../assets/icons/bootstrap.svg" alt="" width="36" height="36" loading="lazy">Bootstrap</li>
+                <li class="card" data-reveal style="--d:0.16s"><img src="../assets/icons/chartjs.svg" alt="" width="36" height="36" loading="lazy">Chart.js</li>
+                <li class="card" data-reveal style="--d:0.20s"><img src="../assets/icons/javascript.svg" alt="" width="36" height="36" loading="lazy">JavaScript</li>
+                <li class="card" data-reveal style="--d:0.24s"><img src="../assets/icons/senangpay.svg" alt="" width="36" height="36" loading="lazy">SenangPay</li>
+                <li class="card" data-reveal style="--d:0.28s"><img src="../assets/icons/gitlab.svg" alt="" width="36" height="36" loading="lazy">GitLab</li>
+                <li class="card" data-reveal style="--d:0.32s"><img src="../assets/icons/git.svg" alt="" width="36" height="36" loading="lazy">Git</li>
+                <li class="card" data-reveal style="--d:0.36s"><img src="../assets/icons/vuejs.svg" alt="" width="36" height="36" loading="lazy">Vue.js<small>rebuild</small></li>
+                <li class="card" data-reveal style="--d:0.40s"><img src="../assets/icons/typescript.svg" alt="" width="36" height="36" loading="lazy">TypeScript<small>rebuild</small></li>
+                <li class="card" data-reveal style="--d:0.44s"><img src="../assets/icons/tailwindcss.svg" alt="" width="36" height="36" loading="lazy">Tailwind CSS<small>rebuild</small></li>
+            </ul>
+        </section>
+
+        <a href="takaful-hibah.html" class="card next" data-reveal>
+            <small>Next project →</small>
+            <h2>Takaful Hibah Calculator <span class="arrow">→</span></h2>
+        </a>
+
+        <footer class="footer">
+            <span>© 2026 Aiman Zin</span>
+            <a href="../index.html">← Back to portfolio</a>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="../assets/js/project.js"></script>
+</body>
+</html>
