@@ -6,6 +6,15 @@
     <title>Aiman Zin — Full-stack Developer</title>
     <meta name="description" content="Aiman Zin is a full-stack developer building business systems with Laravel and Vue.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        // Skip the intro before first paint: already seen this session, reduced motion, or ?nointro
+        try {
+            var q = location.search;
+            if (/[?&]intro\b/.test(q)) sessionStorage.removeItem("introSeen");
+            if (sessionStorage.getItem("introSeen") || /[?&]nointro\b/.test(q) || matchMedia("(prefers-reduced-motion: reduce)").matches)
+                document.documentElement.classList.add("no-intro");
+        } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -90,6 +99,59 @@
         [data-reveal] { opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease); transition-delay: var(--d, 0s); }
         [data-reveal].in { opacity: 1; transform: none; filter: none; }
 
+        /* ---------- Intro ---------- */
+        .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: #000; cursor: pointer; }
+        .no-intro .intro { display: none; }
+        html:not(.no-intro):not(.intro-done) body { overflow: hidden; }
+        .intro.out { opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+        .intro__stage { position: relative; z-index: 2; display: grid; justify-items: center; gap: 22px; animation: introZoom 1.15s cubic-bezier(0.7, 0, 0.84, 0) 2.05s forwards; }
+        .intro__logo { width: min(38vw, 190px); overflow: visible; animation: introGlow 0.9s ease 1.35s forwards; }
+        .intro__logo path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+        .intro__logo .p-a { animation-delay: 0.3s; }
+        .intro__logo .p-a2 { animation-delay: 0.75s; animation-duration: 0.35s; }
+        .intro__logo .p-z { animation-delay: 0.6s; }
+        @keyframes introDraw { to { stroke-dashoffset: 0; } }
+        @keyframes introGlow {
+            40% { filter: drop-shadow(0 0 28px rgb(139 123 255 / 0.95)) brightness(1.5); }
+            to { filter: drop-shadow(0 0 14px rgb(63 216 240 / 0.55)); }
+        }
+        .intro__name { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); letter-spacing: 0.55em; margin-right: -0.55em; opacity: 0; animation: introName 0.9s var(--ease) 1.1s forwards; }
+        @keyframes introName { from { opacity: 0; letter-spacing: 1.3em; margin-right: -1.3em; } to { opacity: 1; } }
+        @keyframes introZoom { 0% { transform: scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(16); opacity: 0; } }
+        .intro__rays { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+        .intro__rays i {
+            position: absolute; top: 0; left: 50%; height: 100%; width: var(--w); mix-blend-mode: screen; opacity: 0;
+            background: linear-gradient(180deg, transparent, var(--c) 30%, var(--c) 70%, transparent);
+            animation: introRay 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--dl) forwards;
+        }
+        @keyframes introRay {
+            0% { opacity: 0; transform: translateX(0) scaleY(0.1); }
+            25% { opacity: 1; transform: translateX(calc(var(--tx) * 0.25)) scaleY(1); }
+            100% { opacity: 0; transform: translateX(var(--tx)) scaleY(1.1); }
+        }
+        .intro__skip {
+            position: absolute; z-index: 3; right: 24px; bottom: 24px; padding: 9px 16px; border-radius: 10px; cursor: pointer;
+            border: 1px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.06); color: var(--muted); font-size: 0.82rem;
+            opacity: 0; animation: introIn 0.5s ease 0.6s forwards; transition: color 0.2s, border-color 0.2s;
+        }
+        @keyframes introIn { to { opacity: 1; } }
+        .intro__skip:hover { color: var(--text); border-color: rgb(255 255 255 / 0.4); }
+
+        /* ---------- Extra motion ---------- */
+        .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+        .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+        .hero h1 .w > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 0.1s); }
+        .hero h1.go .w > span { transform: none; }
+        .card[data-reveal] { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease), border-color 0.3s; transition-delay: var(--d, 0s); }
+        .t-item[data-reveal]:not(.in) { transform: translateX(-28px); }
+        [data-reveal].settled { transition-delay: 0s; transition-duration: 0.45s; }
+        .card.settled:not(.cta):hover { transform: translateY(-4px); border-color: var(--border-2); }
+        [data-reveal] .chip { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: calc(var(--d, 0s) + 0.35s + var(--ci, 0) * 45ms); }
+        [data-reveal].in .chip { opacity: 1; transform: none; }
+        .skill__icon { transition: transform 0.5s var(--ease), color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+        .skill:hover .skill__icon { transform: rotate(-10deg) scale(1.12); color: var(--cyan); border-color: rgb(63 216 240 / 0.4); box-shadow: 0 0 18px -4px rgb(63 216 240 / 0.5); }
+        .window { transition: transform 0.6s var(--ease); will-change: transform; }
+
         /* ---------- Hero ---------- */
         .hero { padding: 170px 0 90px; }
         .hero__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
@@ -108,7 +170,7 @@
         .actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .btn {
             display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px; font-size: 0.92rem; font-weight: 500;
-            border: 1px solid var(--border-2); cursor: pointer; transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+            border: 1px solid var(--border-2); cursor: pointer; transition: transform 0.25s var(--ease), translate 0.35s var(--ease), background 0.25s, border-color 0.25s, box-shadow 0.25s;
             background: rgb(255 255 255 / 0.03);
         }
         .btn:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / 0.25); }
@@ -313,15 +375,35 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-            [data-reveal] { opacity: 1; transform: none; filter: none; }
+            [data-reveal], [data-reveal] .chip, .hero h1 .w > span { opacity: 1; transform: none !important; filter: none; }
         }
     </style>
 </head>
 <body>
+    <!-- Intro -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro__rays" id="introRays"></div>
+        <div class="intro__stage">
+            <svg class="intro__logo" viewBox="8 14 48 36" fill="none" stroke="url(#introGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <defs>
+                    <linearGradient id="introGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3fd8f0"/>
+                    </linearGradient>
+                </defs>
+                <path class="p-a" pathLength="1" d="M12 46 L21 18 L30 46"/>
+                <path class="p-a2" pathLength="1" d="M15.5 36 H26.5"/>
+                <path class="p-z" pathLength="1" d="M35 19 H52 L35 45 H52"/>
+            </svg>
+            <div class="intro__name">AIMAN.DEV</div>
+        </div>
+        <button class="intro__skip" id="introSkip" type="button">Skip intro ›</button>
+    </div>
+
     <div class="bg-grid"></div>
     <div class="bg-glow bg-glow--1"></div>
     <div class="bg-glow bg-glow--2"></div>
     <div class="spotlight"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
     <!-- Nav -->
     <div class="nav-wrap">
@@ -344,7 +426,7 @@
             <div class="container hero__grid">
                 <div>
                     <div class="badge" data-reveal><span class="pulse"></span>Available for full-time &amp; freelance</div>
-                    <h1 data-reveal style="--d:.08s">Full-stack developer building <span class="grad-text">systems that ship.</span></h1>
+                    <h1 id="heroTitle">Full-stack developer building <span class="grad-text">systems that ship.</span></h1>
                     <p class="hero__lead" data-reveal style="--d:.16s">
                         I'm <strong>Aiman Zin</strong>. I build HR &amp; payroll platforms, QR access control and membership systems
                         with <strong>Laravel</strong>, <strong>Vue</strong> and <strong>Tailwind</strong>.
@@ -619,13 +701,48 @@
         }
         document.querySelectorAll(".js-copy").forEach((b) => b.addEventListener("click", copyEmail));
 
+        // ---------- Hero headline: word-by-word rise ----------
+        const h1 = document.getElementById("heroTitle");
+        let wi = 0;
+        function splitWords(text, cls) {
+            return text.split(/(\s+)/).filter(Boolean).map((part) => {
+                if (/^\s+$/.test(part)) return document.createTextNode(" ");
+                const outer = document.createElement("span"), inner = document.createElement("span");
+                outer.className = "w"; inner.textContent = part;
+                if (cls) inner.className = cls;
+                inner.style.setProperty("--i", wi++);
+                outer.appendChild(inner); return outer;
+            });
+        }
+        h1.replaceChildren(...Array.from(h1.childNodes).flatMap((n) =>
+            n.nodeType === 3 ? splitWords(n.textContent) : splitWords(n.textContent, n.className)));
+
+        // ---------- Chip stagger index ----------
+        document.querySelectorAll(".chips").forEach((c) => Array.from(c.children).forEach((chip, i) => chip.style.setProperty("--ci", i)));
+
+        // ---------- Label scramble ----------
+        const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
+        function scramble(el) {
+            if (reduce || el.dataset.scrambled) return;
+            el.dataset.scrambled = "1";
+            const final = el.textContent; let f = 0;
+            (function tick() {
+                const shown = Math.floor(f / 2);
+                el.textContent = final.split("").map((ch, i) => i < shown || ch === " " ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join("");
+                if (shown < final.length) { f++; requestAnimationFrame(tick); } else el.textContent = final;
+            })();
+        }
+
         // ---------- Reveal ----------
         const io = new IntersectionObserver((entries) => entries.forEach((e) => {
             if (!e.isIntersecting) return;
-            e.target.classList.add("in");
-            io.unobserve(e.target);
+            const el = e.target;
+            el.classList.add("in");
+            io.unobserve(el);
+            const d = parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0;
+            setTimeout(() => el.classList.add("settled"), (d + 0.95) * 1000);
+            [el, ...el.querySelectorAll(".section__label")].filter((x) => x.classList.contains("section__label")).forEach(scramble);
         }), { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-        document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
         // ---------- Spotlight (page + cards) ----------
         if (window.matchMedia("(hover: hover)").matches) {
@@ -639,6 +756,26 @@
                 card.style.setProperty("--x", e.clientX - r.left + "px");
                 card.style.setProperty("--y", e.clientY - r.top + "px");
             }));
+
+            if (!reduce) {
+                // 3D tilt on hero code window
+                const vis = document.querySelector(".hero__visual"), win = vis.querySelector(".window");
+                vis.addEventListener("mousemove", (e) => {
+                    const r = vis.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                    win.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+                });
+                vis.addEventListener("mouseleave", () => { win.style.transform = ""; });
+
+                // Magnetic buttons
+                document.querySelectorAll(".btn").forEach((b) => {
+                    b.addEventListener("mousemove", (e) => {
+                        const r = b.getBoundingClientRect();
+                        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.2}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+                    });
+                    b.addEventListener("mouseleave", () => { b.style.translate = ""; });
+                });
+            }
         }
 
         // ---------- Hero terminal ----------
@@ -657,6 +794,7 @@
             ['', '<span class="t-k">open_to_work</span>', true],
         ];
         const code = document.getElementById("heroCode");
+        function typeHero() {
         if (reduce) {
             code.innerHTML = heroLines.map(([p, t]) => p + t).join("\n");
         } else {
@@ -674,6 +812,7 @@
                 if (ci >= text.length) { out += prompt + text + "\n"; li++; ci = 0; return setTimeout(step, 380); }
                 setTimeout(step, 55);
             })();
+        }
         }
 
         // ---------- Slideshows ----------
@@ -740,8 +879,13 @@
         const tItems = Array.from(tl.querySelectorAll(".t-item"));
         const navLinks = Array.from(document.querySelectorAll(".nav__links a"));
         const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
+        const progress = document.getElementById("progress");
+        const grid = document.querySelector(".bg-grid");
         function onScroll() {
             const vh = window.innerHeight;
+            const max = document.documentElement.scrollHeight - vh;
+            progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+            if (!reduce && window.scrollY < vh * 1.2) grid.style.transform = `translateY(${window.scrollY * 0.3}px)`;
             const r = tl.getBoundingClientRect();
             const p = Math.max(0, Math.min(1, (vh * 0.6 - r.top) / r.height));
             tlFill.style.height = (p * 100) + "%";
@@ -794,6 +938,47 @@
             else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + filtered.length) % filtered.length; draw(); }
             else if (e.key === "Enter") { e.preventDefault(); runSel(sel); }
         });
+
+        // ---------- Intro → start page ----------
+        function beginPage() {
+            document.documentElement.classList.add("intro-done");
+            h1.classList.add("go");
+            document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+            typeHero();
+            lenis?.start();
+        }
+        const intro = document.getElementById("intro");
+        if (document.documentElement.classList.contains("no-intro")) {
+            intro.remove();
+            requestAnimationFrame(() => requestAnimationFrame(beginPage));
+        } else {
+            lenis?.stop();
+            const rays = document.getElementById("introRays");
+            const colors = ["#8b7bff", "#3fd8f0", "#b3a8ff", "#7ae9ff", "#ffffff"];
+            for (let n = 0; n < 34; n++) {
+                const r = document.createElement("i");
+                const side = n % 2 ? 1 : -1;
+                r.style.setProperty("--w", (2 + Math.random() * 10).toFixed(1) + "px");
+                r.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+                r.style.setProperty("--tx", (side * (8 + Math.random() * 55)).toFixed(1) + "vw");
+                r.style.setProperty("--dl", (2.05 + Math.random() * 0.3).toFixed(2) + "s");
+                rays.appendChild(r);
+            }
+            let finished = false;
+            function endIntro() {
+                if (finished) return;
+                finished = true;
+                clearTimeout(autoEnd);
+                try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+                intro.classList.add("out");
+                setTimeout(beginPage, 250);
+                setTimeout(() => intro.remove(), 800);
+                window.removeEventListener("keydown", endIntro);
+            }
+            const autoEnd = setTimeout(endIntro, 3100);
+            intro.addEventListener("click", endIntro);
+            window.addEventListener("keydown", endIntro);
+        }
     })();
     </script>
 </body>
