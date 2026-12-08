@@ -10,7 +10,7 @@
     <script>
         try { if (sessionStorage.getItem("loaded")) document.documentElement.classList.add("quick"); } catch (e) {}
     </script>
-    <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js" } }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -244,6 +244,13 @@
 
         /* ---------- Stack (glass over the blob) ---------- */
         .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; perspective: 1200px; }
+        .pit { position: relative; height: clamp(420px, 58vh, 580px); margin-bottom: 16px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgb(20 20 26 / 0.62), rgb(10 10 13 / 0.78)); backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%); }
+        .pit canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+        .pit canvas.hover { cursor: grab; } .pit canvas.grabbing { cursor: grabbing; }
+        .pit__ui { position: absolute; top: 18px; left: 22px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.72rem; color: var(--muted); pointer-events: none; }
+        .pit__btn { pointer-events: auto; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 99px; background: rgb(6 6 8 / 0.55); font-family: var(--mono); font-size: 0.72rem; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+        .pit__btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+        .pit.off, html.no-gl .pit { display: none; }
         .gcard {
             position: relative; padding: 28px 24px; min-height: 330px; display: flex; flex-direction: column; border-radius: 24px;
             background: linear-gradient(160deg, rgb(243 241 236 / 0.08), rgb(243 241 236 / 0.02)); border: 1px solid var(--line);
@@ -330,6 +337,8 @@
         }
         @media (max-width: 560px) {
             .cards { gap: 10px; }
+            .pit { height: 440px; border-radius: 18px; margin-bottom: 12px; }
+            .pit__ui { top: 14px; left: 16px; right: 12px; font-size: 0.66rem; }
             .gcard { min-height: 0; padding: 18px 16px; border-radius: 18px; background: rgb(12 12 16 / 0.72); }
             .gcard h3 { font-size: 1.45rem; margin-top: 6px; }
             .gcard ul { margin-top: 14px; }
@@ -579,6 +588,13 @@
                     <p data-r style="--d:.2s">The stack I reach for, and the one I'm comfortable shipping to production.</p>
                 </div>
             </div>
+            <div class="pit" id="pit" data-r>
+                <canvas id="pitCanvas" role="img" aria-label="A pile of tech blocks: Laravel, Vue, MySQL, PHP and more. Drag to throw them."></canvas>
+                <div class="pit__ui mono">
+                    <span><span class="on-fine">Drag to throw · click to pop</span><span class="on-touch">Drag to throw · tap to pop</span></span>
+                    <button type="button" class="pit__btn" id="pitShake">Shake ↻</button>
+                </div>
+            </div>
             <div class="cards">
                 <article class="gcard" data-r><span class="mono">01</span><h3>Backend</h3><ul><li>Laravel <span>main</span></li><li>PHP <span>8.3</span></li><li>Node.js</li><li>Express</li><li>REST API</li></ul></article>
                 <article class="gcard" data-r style="--d:.08s"><span class="mono">02</span><h3>Frontend</h3><ul><li>Vue 3 <span>main</span></li><li>Inertia</li><li>React</li><li>TypeScript</li><li>Tailwind</li></ul></article>
@@ -650,6 +666,7 @@
     <script type="module" src="assets/js/scene.js"></script>
     <script type="module" src="assets/js/pass.js"></script>
     <script type="module" src="assets/js/morph.js"></script>
+    <script type="module" src="assets/js/stack.js"></script>
     <script>
     (function () {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
