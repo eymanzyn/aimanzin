@@ -160,6 +160,34 @@
         .marquee__row span::after { content: "✦"; font-size: 0.4em; vertical-align: middle; padding-left: 0.4em; color: var(--accent); }
         .marquee__row.outline span { color: transparent; -webkit-text-stroke: 1px var(--line-2); }
 
+        /* ---------- Paper → System morph ---------- */
+        .morph { position: relative; height: 440vh; }
+        .morph__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+        .morph__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s var(--ease); }
+        .morph.ready .morph__canvas { opacity: 1; }
+        .morph__ui { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding-top: 96px; padding-bottom: 34px; pointer-events: none; }
+        .morph__top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--line); }
+        .morph__count { color: var(--muted); }
+        .morph__num { color: var(--text); }
+        .morph__steps { position: relative; align-self: center; width: min(36%, 30rem); }
+        .morph__step { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 100%; opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease), filter 0.6s; }
+        .morph__step.on { opacity: 1; transform: none; filter: none; }
+        .morph__step > .mono { color: var(--accent); }
+        .morph__step h2 { margin: 14px 0 16px; font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 600; font-stretch: 88%; line-height: 1; letter-spacing: -0.03em; }
+        .morph__step p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 26rem; }
+        .morph__foot { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+        .morph__ticks { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; color: var(--dim); }
+        .morph__ticks li { transition: color 0.4s; }
+        .morph__ticks li.on { color: var(--text); }
+        .morph__bar { height: 1px; background: var(--line); overflow: hidden; }
+        .morph__bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+        .morph__hint { color: var(--muted); }
+        .morph.no-gl { height: auto; }
+        .morph.no-gl .morph__pin { position: relative; height: auto; }
+        .morph.no-gl .morph__ui { position: relative; }
+        .morph.no-gl .morph__steps { width: auto; display: grid; gap: 40px; padding: 40px 0; }
+        .morph.no-gl .morph__step { position: static; translate: none; opacity: 1; transform: none; filter: none; }
+
         /* ---------- Sections ---------- */
         .section { padding-top: 140px; }
         .head { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; margin-bottom: 70px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -272,6 +300,14 @@
             .contact .btns { gap: 10px; }
             .contact .btn { padding: 13px 18px; white-space: nowrap; }
             .marquee { padding: 36px 0; }
+            .morph { height: 400vh; }
+            .morph__ui { padding-top: 76px; padding-bottom: 22px; }
+            .morph__steps { width: auto; align-self: end; min-height: 12.5rem; margin-bottom: 18px; }
+            .morph__step { top: auto; bottom: 0; translate: none; }
+            .morph__step h2 { margin: 10px 0 10px; font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
+            .morph__step p { font-size: 0.95rem; }
+            .morph__foot { grid-template-columns: 1fr; gap: 12px; }
+            .morph__ticks { gap: 14px; font-size: 0.64rem; }
             .head { gap: 0; margin-bottom: 34px; }
             .row { padding: 30px 0; }
             .about .photo { aspect-ratio: 4 / 4.2; }
@@ -366,6 +402,46 @@
         <section class="marquee" aria-hidden="true" data-blob="0.5 0.6 0.7" data-hue="0.08">
             <div class="marquee__row" data-speed="1"><span>Laravel</span><span>Vue 3</span><span>Inertia</span><span>TypeScript</span><span>Tailwind</span><span>MySQL</span><span>Laravel</span><span>Vue 3</span><span>Inertia</span><span>TypeScript</span><span>Tailwind</span><span>MySQL</span></div>
             <div class="marquee__row outline" data-speed="-1"><span>Payroll</span><span>Approvals</span><span>QR passes</span><span>Procurement</span><span>Memberships</span><span>Payroll</span><span>Approvals</span><span>QR passes</span><span>Procurement</span><span>Memberships</span></div>
+        </section>
+
+        <!-- Paper → System (pinned particle morph) -->
+        <section class="morph" id="morph" data-blob="0 0 0.02" data-hue="0.08" aria-label="From paperwork to systems">
+            <div class="morph__pin">
+                <canvas class="morph__canvas" id="morphCanvas" aria-hidden="true"></canvas>
+                <div class="morph__ui wrap">
+                    <div class="morph__top">
+                        <div class="label mono"><b>(00)</b><span>The short version</span></div>
+                        <div class="mono morph__count"><span class="morph__num">01</span> / 04</div>
+                    </div>
+                    <div class="morph__steps">
+                        <div class="morph__step on">
+                            <span class="mono">01 · Paperwork</span>
+                            <h2>Leave slips, claim forms, quotations in triplicate.</h2>
+                            <p>The way most offices still run: on paper, signatures and someone chasing approvals.</p>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">02 · Dashboard</span>
+                            <h2>Turned into one place everyone can use.</h2>
+                            <p>Role-based portals for staff, managers, HR and the CEO, each seeing only what they need.</p>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">03 · Database</span>
+                            <h2>Every approval stored, signed and traceable.</h2>
+                            <p>Laravel and MySQL underneath, so nothing gets lost in a drawer again.</p>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">04 · Aiman Zin</span>
+                            <h2>Paperwork in. Systems out.</h2>
+                            <p>That's the job. Here's the work it turned into ↓</p>
+                        </div>
+                    </div>
+                    <div class="morph__foot">
+                        <ol class="morph__ticks mono"><li class="on">Paper</li><li>Dashboard</li><li>Database</li><li>AZ</li></ol>
+                        <div class="morph__bar"><i></i></div>
+                        <div class="mono morph__hint"><span class="on-fine">Move your mouse through the particles</span><span class="on-touch">Drag a finger through the particles</span></div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Work -->
@@ -573,6 +649,7 @@
     <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
     <script type="module" src="assets/js/scene.js"></script>
     <script type="module" src="assets/js/pass.js"></script>
+    <script type="module" src="assets/js/morph.js"></script>
     <script>
     (function () {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
