@@ -182,6 +182,15 @@
         .morph__bar { height: 1px; background: var(--line); overflow: hidden; }
         .morph__bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
         .morph__hint { color: var(--muted); }
+        .morph.desk { height: 360vh; }
+        .desk .morph__pin::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, var(--bg) 0, rgb(6 6 8 / 0.85) 80px, transparent 190px); }
+        .desk .morph__ui { z-index: 2; }
+        .desk__open { display: inline-block; margin-top: 22px; padding: 10px 16px; border: 1px solid var(--line-2); border-radius: 99px; font-size: 0.74rem; pointer-events: auto; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+        .desk__open:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+        .desk__tip { position: absolute; left: 0; top: 0; z-index: 3; padding: 6px 10px; border-radius: 99px; background: var(--text); color: #0b0b0e; font-size: 0.7rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+        .desk__tip.on { opacity: 1; }
+        .desk__toast { position: absolute; right: var(--pad); bottom: 92px; z-index: 3; max-width: min(380px, calc(100% - 2 * var(--pad))); padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: rgb(12 12 16 / 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 0.76rem; line-height: 1.5; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
+        .desk__toast.on { opacity: 1; transform: none; }
         .morph.no-gl { height: auto; }
         .morph.no-gl .morph__pin { position: relative; height: auto; }
         .morph.no-gl .morph__ui { position: relative; }
@@ -308,6 +317,10 @@
             .contact .btn { padding: 13px 18px; white-space: nowrap; }
             .marquee { padding: 36px 0; }
             .morph { height: 400vh; }
+            .morph.desk { height: 340vh; }
+            .desk .morph__pin::after { background: linear-gradient(180deg, var(--bg) 0, rgb(6 6 8 / 0.85) 100px, transparent 190px), linear-gradient(0deg, var(--bg) 0, rgb(6 6 8 / 0.8) 30%, transparent 46%); }
+            .desk__toast { top: 84px; bottom: auto; right: 16px; left: 16px; max-width: none; }
+            .desk__open { margin-top: 14px; }
             .morph__ui { padding-top: 76px; padding-bottom: 22px; }
             .morph__steps { width: auto; align-self: end; min-height: 12.5rem; margin-bottom: 18px; }
             .morph__step { top: auto; bottom: 0; translate: none; }
@@ -554,6 +567,50 @@
             </div>
         </section>
 
+        <!-- The desk (pinned low-poly workspace) -->
+        <section class="morph desk" id="desk" data-blob="0 0 0.02" data-hue="0.2" aria-label="The desk where it gets built">
+            <div class="morph__pin">
+                <canvas class="morph__canvas" id="deskCanvas" aria-hidden="true"></canvas>
+                <div class="desk__tip mono" aria-hidden="true"></div>
+                <div class="desk__toast mono" role="status" aria-live="polite"></div>
+                <div class="morph__ui wrap">
+                    <div class="morph__top">
+                        <div class="label mono"><b>(✦)</b><span>Behind the work</span></div>
+                        <div class="mono morph__count"><span class="morph__num">01</span> / 04</div>
+                    </div>
+                    <div class="morph__steps">
+                        <div class="morph__step on">
+                            <span class="mono">01 · The desk</span>
+                            <h2>Where the systems get built.</h2>
+                            <p>Kopi on the right, a rubber duck on the left, and a monitor that's always on. Scroll to sit down.</p>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">02 · On screen · <span class="desk__pnum">1/5</span></span>
+                            <h2 class="desk__ptitle">NetSmart HR System</h2>
+                            <p class="desk__pdesc">Leave, claims, overtime and payroll in one portal, with four role-based views.</p>
+                            <a class="desk__open mono" href="projects/netsmart-hr.html">Open case study ↗</a>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">03 · Debugging</span>
+                            <h2>Every bug gets explained to the duck first.</h2>
+                            <p><span class="on-fine">Click the duck. Then the kopi, the lamp and the plant.</span><span class="on-touch">Tap the duck. Then the kopi, the lamp and the plant.</span></p>
+                        </div>
+                        <div class="morph__step">
+                            <span class="mono">04 · Your turn</span>
+                            <h2>Got paperwork that should be a system?</h2>
+                            <p>The desk is ready when you are.</p>
+                            <a class="desk__open mono" href="#contact">Let's talk →</a>
+                        </div>
+                    </div>
+                    <div class="morph__foot">
+                        <ol class="morph__ticks mono"><li class="on">Desk</li><li>Screen</li><li>Duck</li><li>Top</li></ol>
+                        <div class="morph__bar"><i></i></div>
+                        <div class="mono morph__hint"><span class="on-fine">Click anything on the desk</span><span class="on-touch">Tap anything on the desk</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- About -->
         <section class="section wrap" id="about" data-blob="0.78 0.55 0.42" data-hue="0.35">
             <div class="head">
@@ -667,6 +724,7 @@
     <script type="module" src="assets/js/pass.js"></script>
     <script type="module" src="assets/js/morph.js"></script>
     <script type="module" src="assets/js/stack.js"></script>
+    <script type="module" src="assets/js/desk.js"></script>
     <script>
     (function () {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
