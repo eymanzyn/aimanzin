@@ -6,11 +6,21 @@
     <title>Aiman Zin — Full-stack Developer</title>
     <meta name="description" content="Aiman Zin is a full-stack developer building HR, payroll, procurement and access-control systems with Laravel and Vue.">
     <meta name="theme-color" content="#060608">
+    <link rel="canonical" href="https://eymanzyn.github.io/aimanzin/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eymanzyn.github.io/aimanzin/">
+    <meta property="og:title" content="Aiman Zin — Full-stack Developer">
+    <meta property="og:description" content="HR, payroll, procurement and access-control systems built with Laravel and Vue. Paperwork in, systems out.">
+    <meta property="og:image" content="https://eymanzyn.github.io/aimanzin/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aiman Zin, full-stack developer. Paperwork in, systems out.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script>
         try { if (sessionStorage.getItem("loaded")) document.documentElement.classList.add("quick"); } catch (e) {}
     </script>
-    <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js" } }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -296,6 +306,49 @@
         .toast { position: fixed; left: 50%; bottom: 28px; z-index: 95; translate: -50% 20px; opacity: 0; padding: 12px 18px; border-radius: 999px; background: var(--text); color: #000; font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; transition: opacity 0.3s, translate 0.4s var(--ease); pointer-events: none; }
         .toast.show { opacity: 1; translate: -50% 0; }
 
+        /* ---------- Experience as a git graph ---------- */
+        .exp { position: relative; padding-left: 96px; }
+        .graph { position: absolute; left: 0; top: 0; width: 96px; height: 100%; overflow: visible; }
+        .graph path { fill: none; stroke-width: 2; stroke-linecap: round; }
+        .graph .ghost { stroke: var(--line); }
+        .graph circle, .graph rect { fill: var(--bg); stroke-width: 2; transition: fill 0.5s var(--ease), r 0.5s var(--ease); }
+        .graph .on { r: 7; }
+        .graph .halo { fill: none; stroke-width: 1; opacity: 0; transition: opacity 0.6s; }
+        .graph .halo.on { opacity: 0.5; animation: halo 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes halo { from { transform: scale(0.6); opacity: 0.7; } to { transform: scale(2.2); opacity: 0; } }
+        .ref { display: table; margin-bottom: 12px; padding: 4px 9px; border-radius: 99px; border: 1px solid currentColor; font-size: 0.64rem; line-height: 1.3; letter-spacing: 0.02em; text-transform: none; }
+        .ref--0 { color: var(--accent); } .ref--1 { color: #9b7bff; } .ref--2 { color: #5ff08f; } .ref--tag { color: var(--muted); border-style: dashed; }
+
+        /* ---------- Contact terminal ---------- */
+        .cli { width: min(640px, 100%); margin-top: 56px; text-align: left; border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; background: rgb(10 10 13 / 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 40px 90px -30px #000; }
+        .cli__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--dim); text-transform: none; }
+        .cli__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+        .cli__bar i:first-child { background: #ff5f57; } .cli__bar i:nth-child(2) { background: #febc2e; } .cli__bar i:nth-child(3) { background: #28c840; }
+        .cli__bar span { margin-left: 8px; }
+        .cli__out { height: 230px; overflow-y: auto; padding: 16px 18px 4px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; color: #d8d5ce; white-space: pre-wrap; word-break: break-word; overscroll-behavior: contain; }
+        .cli__out .c { color: var(--muted); } .cli__out .c b { color: var(--text); font-weight: 400; }
+        .cli__out .y { color: var(--accent); } .cli__out .g { color: #5ff08f; } .cli__out .r { color: #ff6b6b; }
+        .cli__out a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .cli__in { display: flex; gap: 10px; align-items: center; padding: 6px 18px 16px; font-family: var(--mono); font-size: 0.8rem; }
+        .cli__ps { color: #5ff08f; white-space: nowrap; }
+        .cli__in input { flex: 1; min-width: 0; padding: 4px 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; caret-color: var(--accent); }
+        .cli__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+        .cli__chips button { padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 0.68rem; text-transform: none; transition: color 0.3s, border-color 0.3s, background 0.3s; }
+        .cli__chips button:hover { color: #000; background: var(--accent); border-color: var(--accent); }
+        .deploy { display: inline-flex; align-items: center; gap: 8px; }
+        .deploy b { color: var(--text); font-weight: 400; }
+        .deploy:hover b { color: var(--accent); }
+
+        /* ---------- About: ASCII photo ---------- */
+        .photo canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
+        .photo.ascii canvas { opacity: 1; }
+        .photo figcaption { z-index: 2; }
+
+        /* ---------- sudo mode (easter egg) ---------- */
+        html.sudo { --accent: #5ff08f; }
+        html.sudo .grain { opacity: 0.14; }
+        .toast.sudo { background: #5ff08f; }
+
         /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             /* nav: solid fading bar instead of blend so content never collides with it */
@@ -347,6 +400,13 @@
             .cards { grid-template-columns: 1fr 1fr; }
             .job { grid-template-columns: 1fr; gap: 12px; }
             .gl { opacity: 0.55; }
+            .exp { padding-left: 54px; }
+            .graph { width: 54px; }
+            .cli { margin-top: 40px; }
+            .cli__out { height: 210px; font-size: 0.74rem; padding: 14px 14px 4px; }
+            .cli__in { padding: 6px 14px 14px; font-size: 0.74rem; }
+            .cli__in input { font-size: 16px; } /* stops iOS zooming in on focus */
+            .cli__chips { padding: 10px 14px 14px; }
         }
         @media (max-width: 560px) {
             .cards { gap: 10px; }
@@ -666,32 +726,33 @@
                 <div class="label mono" data-r><b>(04)</b><span>Experience</span></div>
                 <div>
                     <h2 class="split">Where I've been</h2>
-                    <p data-r style="--d:.2s">From Computer Science at UiTM, to an internship at Invenico Asia, to software developer at NetSmart. Mostly software, with a bit of hardware.</p>
+                    <p data-r style="--d:.2s">From Computer Science at UiTM, to an internship at Invenico Asia, to software developer at NetSmart. Mostly software, with a bit of hardware. Read it like a git log: newest on top.</p>
                 </div>
             </div>
-            <div class="exp">
-                <article class="job" data-r>
-                    <div class="job__when mono">Mar 2026 — Present<br><span class="now"><i class="dot"></i>Current</span></div>
+            <div class="exp" id="exp">
+                <svg class="graph" aria-hidden="true"></svg>
+                <article class="job" data-r data-lane="0">
+                    <div class="job__when mono"><span class="ref ref--0">HEAD → main</span>Mar 2026 — Present<br><span class="now"><i class="dot"></i>Current</span></div>
                     <div><h3>Associate Software Developer</h3><div class="org mono">NetSmart</div></div>
                     <ul><li>Built the NetSmart HR system: leave, claims and payroll across four role portals</li><li>Built a visitor access control system with QR passes and gate scanning</li><li>Continue shipping enhancements to SMBP, the national scout membership system, for partner company Invenico Asia</li><li>Manage hardware vendors for the data centres of Perpustakaan Negara Malaysia (PNM) and the Pharmaceutical Services Programme, Ministry of Health Malaysia (BPF KKM) at the Public Sector Data Centre (PDSA)</li></ul>
                 </article>
-                <article class="job" data-r>
-                    <div class="job__when mono">Aug 2025 — Feb 2026</div>
+                <article class="job" data-r data-lane="1">
+                    <div class="job__when mono"><span class="ref ref--1">internship · merged</span>Aug 2025 — Feb 2026</div>
                     <div><h3>Software Developer Intern</h3><div class="org mono">Invenico Asia</div></div>
                     <ul><li>Developed SMBP (Pengakap) in Laravel + Vue through GitLab merge requests: member search, district and group filters, payment rules and bug fixes</li></ul>
                 </article>
-                <article class="job" data-r>
-                    <div class="job__when mono">Freelance</div>
+                <article class="job" data-r data-lane="2">
+                    <div class="job__when mono"><span class="ref ref--2">freelance</span>Ongoing, on the side</div>
                     <div><h3>Freelance Developer</h3><div class="org mono">Self-employed</div></div>
                     <ul><li>Build websites and microsites for clients, such as a Takaful hibah calculator and a Coway landing page</li><li>Take each project from requirements to a live, mobile-friendly site</li></ul>
                 </article>
-                <article class="job" data-r>
-                    <div class="job__when mono">2023 — 2025</div>
+                <article class="job" data-r data-lane="0">
+                    <div class="job__when mono"><span class="ref ref--0">main</span>2023 — 2025</div>
                     <div><h3>Computer Science</h3><div class="org mono">Universiti Teknologi MARA (UiTM)</div></div>
                     <p>Data Structures, Algorithms, Database Systems, Software Engineering, Web Development, Artificial Intelligence, Operating Systems</p>
                 </article>
-                <article class="job" data-r>
-                    <div class="job__when mono">Cloud</div>
+                <article class="job" data-r data-lane="0" data-tag>
+                    <div class="job__when mono"><span class="ref ref--tag">tag: certified</span>Cloud</div>
                     <div><h3>Certifications</h3><div class="org mono">AWS · Google Cloud</div></div>
                     <p>AWS Certified Cloud Practitioner · Google Certified Associate Cloud Engineer</p>
                 </article>
@@ -708,9 +769,21 @@
                 <a class="btn" href="https://www.linkedin.com/in/muhammad-aiman-mohd-zin/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                 <a class="btn" href="https://github.com/eymanzyn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
+            <div class="cli" id="cli" data-r style="--d:.2s">
+                <div class="cli__bar mono"><i></i><i></i><i></i><span>guest@aimanzin: ~</span></div>
+                <div class="cli__out" id="cliOut" role="log" aria-live="polite" data-lenis-prevent></div>
+                <form class="cli__in" id="cliForm" autocomplete="off">
+                    <label class="cli__ps" for="cliInput">guest@aimanzin:~$</label>
+                    <input id="cliInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Type a command, for example help">
+                </form>
+                <div class="cli__chips mono" aria-label="Suggested commands">
+                    <button type="button" data-cmd="help">help</button><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="email">email</button><button type="button" data-cmd="hire aiman">hire aiman</button><button type="button" data-cmd="sudo">sudo</button>
+                </div>
+            </div>
             <footer class="footer mono">
                 <span>© <span id="year">2026</span> Aiman Zin</span>
                 <span>Open to full-time &amp; freelance</span>
+                <a class="deploy" id="deploy" href="https://github.com/eymanzyn/aimanzin/commits/main" target="_blank" rel="noopener noreferrer" hidden></a>
                 <a href="#top">Back to top ↑</a>
             </footer>
         </section>
@@ -724,7 +797,8 @@
     <script type="module" src="assets/js/pass.js"></script>
     <script type="module" src="assets/js/morph.js"></script>
     <script type="module" src="assets/js/stack.js"></script>
-    <script type="module" src="assets/js/desk.js"></script>
+    <script type="module" src="assets/js/desk.js?v=4"></script>
+    <script src="assets/js/extras.js" defer></script>
     <script>
     (function () {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

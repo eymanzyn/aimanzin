@@ -75,19 +75,29 @@ function paintProject(g, P, img) {
 }
 
 // ---------- sound ----------
-let ac;
+let ac, quackBuf = null, quackLoad = null;
+// The meme quack, trimmed to the quack itself.
+function loadQuack() {
+    quackLoad = quackLoad || fetch("assets/audio/quack.wav?v=2")
+        .then((r) => r.arrayBuffer())
+        .then((b) => new Promise((res, rej) => ac.decodeAudioData(b, res, rej)))
+        .then((buf) => { quackBuf = buf; })
+        .catch(() => { quackLoad = null; });
+    return quackLoad;
+}
 function quack() {
     try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.15].forEach((d) => {
-            const t = ac.currentTime + d, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
-            o.type = "sawtooth";
-            o.frequency.setValueAtTime(560, t); o.frequency.exponentialRampToValueAtTime(300, t + 0.16);
-            f.type = "bandpass"; f.frequency.value = 1200; f.Q.value = 2.5;
-            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-            o.connect(f).connect(g).connect(ac.destination);
-            o.start(t); o.stop(t + 0.22);
-        });
+        if (ac.state === "suspended") ac.resume();
+        const play = () => {
+            if (!quackBuf) return;
+            const s = ac.createBufferSource(), g = ac.createGain();
+            s.buffer = quackBuf;
+            g.gain.value = 0.8;
+            s.connect(g).connect(ac.destination);
+            s.start();
+        };
+        if (quackBuf) play(); else loadQuack()?.then(play);
     } catch (e) {}
 }
 
@@ -496,4 +506,5 @@ async function init() {
     section.classList.add("ready");
 }
 
-init();
+// boot only when the section is about a screen away, so the page doesn't hold idle WebGL contexts
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init(); } }, { rootMargin: "120% 0px" }).observe(document.getElementById("desk"));

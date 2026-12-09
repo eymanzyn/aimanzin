@@ -270,6 +270,22 @@ async function init() {
         });
     });
 
+    // easter egg (sudo / Konami code): a few seconds of zero gravity
+    let zeroG = false, zeroT = 0;
+    addEventListener("pit:zerog", () => {
+        if (!started) drop();
+        zeroG = true;
+        world.gravity.set(0, 0, 0);
+        blocks.forEach((b) => {
+            if (!b.live) return;
+            b.body.wakeUp();
+            b.body.velocity.set(rand(-3, 3), rand(3, 7), 0);
+            b.body.angularVelocity.set(0, 0, rand(-3, 3));
+        });
+        clearTimeout(zeroT);
+        zeroT = setTimeout(() => { zeroG = false; world.gravity.set(0, -22, 0); blocks.forEach((b) => b.body.wakeUp()); }, 5000);
+    });
+
     let visible = false;
     new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
@@ -288,6 +304,7 @@ async function init() {
             if (q.y < B.floor - 4 || Math.abs(q.x) > B.hw + 3 || Math.abs(q.z) > DEPTH + 2) place(b);
             // landed upside down? after a beat it hops and flips itself back upright
             const v = b.body.velocity, bq = b.body.quaternion, ang = Math.atan2(2 * bq.w * bq.z, 1 - 2 * bq.z * bq.z);
+            if (zeroG && q.y > B.top - b.h / 2 && v.y > 0) v.y *= -0.8; // invisible ceiling while floating
             if (drag?.b !== b && Math.abs(ang) > 2 && Math.hypot(v.x, v.y) < 0.4) b.still += dt; else b.still = 0;
             if (b.still > 0.6) {
                 b.still = 0;
@@ -303,4 +320,5 @@ async function init() {
     pit.classList.add("ready");
 }
 
-init();
+// boot only when the section is about a screen away, so the page doesn't hold idle WebGL contexts
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init(); } }, { rootMargin: "120% 0px" }).observe(document.getElementById("pit"));
