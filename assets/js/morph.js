@@ -255,7 +255,7 @@ async function init() {
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true }); }
     catch (e) { section.classList.add("no-gl"); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); // full-screen pinned canvas: 1.5 keeps scroll smooth on retina
 
     const N = mobile ? 5200 : 10000;
     const shapes = [papers(mobile), mobile ? dashboardTall() : dashboard(), database(), await logo()].map((s) => s.take(N));

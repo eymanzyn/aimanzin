@@ -59,7 +59,7 @@
 
         .gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         .grain {
-            position: fixed; inset: -50%; z-index: 2; pointer-events: none; opacity: 0.07;
+            position: fixed; inset: -50%; z-index: 2; pointer-events: none; opacity: 0.07; will-change: transform;
             background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
             animation: grain 1s steps(4) infinite;
         }
@@ -152,6 +152,8 @@
         .pass3d.on { opacity: 1; }
         .pass3d.off { display: none; }
         .pass3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+        /* desktop: bleed the canvas into the left half so a big swing isn't cut off at the canvas edge */
+        @media (min-width: 901px) { .pass3d canvas { position: absolute; top: 0; right: 0; width: 170%; } }
         .pass3d__hint { position: absolute; left: 50%; bottom: 40px; translate: -50% 0; white-space: nowrap; color: var(--muted); pointer-events: none; }
         .pass3d__hint::before { content: "↔ "; color: var(--accent); }
         .granted {
@@ -793,11 +795,11 @@
 
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
-    <script type="module" src="assets/js/scene.js"></script>
-    <script type="module" src="assets/js/pass.js"></script>
-    <script type="module" src="assets/js/morph.js"></script>
+    <script type="module" src="assets/js/scene.js?v=2"></script>
+    <script type="module" src="assets/js/pass.js?v=2"></script>
+    <script type="module" src="assets/js/morph.js?v=2"></script>
     <script type="module" src="assets/js/stack.js"></script>
-    <script type="module" src="assets/js/desk.js?v=4"></script>
+    <script type="module" src="assets/js/desk.js?v=5"></script>
     <script src="assets/js/extras.js" defer></script>
     <script>
     (function () {
@@ -815,7 +817,7 @@
 
         // Smooth scroll
         let lenis = null;
-        if (window.Lenis && !reduce) { lenis = new Lenis({ duration: 1.25, wheelMultiplier: 0.9 }); lenis.stop(); }
+        if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, touchMultiplier: 1.4, smoothWheel: true }); lenis.stop(); }
         function goTo(sel) {
             const el = document.querySelector(sel); if (!el) return;
             if (lenis) lenis.scrollTo(el, { offset: 0 }); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -927,43 +929,57 @@
             c.addEventListener("mouseleave", () => { c.style.transform = ""; });
         });
 
-        // Per-frame work
-        const rows = Array.from(document.querySelectorAll(".marquee__row")).map((el) => ({ el, dir: +el.dataset.speed, x: 0 }));
+        // Per-frame work. Layout is measured once (and on resize), never inside the frame,
+        // so scrolling never forces the browser to recalculate layout mid-frame.
+        const rows = Array.from(document.querySelectorAll(".marquee__row")).map((el) => ({ el, dir: +el.dataset.speed, x: 0, half: 1 }));
         let lastY = scrollY, vel = 0;
         const navLinks = Array.from(document.querySelectorAll(".nav__links a"));
         const secs = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
         const photo = document.getElementById("photoImg");
+        const M = { st: 0, stH: 1, ph: 0, phH: 1, secs: [] };
+        const docTop = (el) => el.getBoundingClientRect().top + scrollY;
+        function measure() {
+            rows.forEach((r) => { r.half = r.el.scrollWidth / 2 || 1; });
+            M.st = docTop(st); M.stH = st.offsetHeight;
+            M.ph = docTop(photo.parentElement); M.phH = photo.parentElement.offsetHeight;
+            M.secs = secs.map((s) => (s ? docTop(s) : Infinity));
+        }
+        measure();
+        new ResizeObserver(() => measure()).observe(document.body);
+        document.fonts?.ready.then(measure);
+        let litN = -1, navCur = -2;
 
         function frame(t) {
             lenis?.raf(t);
+            const y = scrollY, vh = innerHeight;
             if (fine && !reduce) {
                 cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-                cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
                 if (pOn || preview.classList.contains("show")) {
                     px += (ptx - px) * 0.12; py += (pty - py) * 0.12;
-                    const w = preview.offsetWidth, h = preview.offsetHeight;
-                    const left = ptx + 30 + w > innerWidth ? px - w - 30 : px + 30;
-                    preview.style.transform = `translate(${left}px, ${py - h / 2}px) rotate(${Math.max(-8, Math.min(8, (ptx - px) * 0.08))}deg)`;
+                    const left = ptx + 30 + 380 > innerWidth ? px - 380 - 30 : px + 30;
+                    preview.style.transform = `translate3d(${left}px, ${py - 119}px, 0) rotate(${Math.max(-8, Math.min(8, (ptx - px) * 0.08))}deg)`;
                 }
             }
-            const dy = scrollY - lastY; lastY = scrollY;
+            const dy = y - lastY; lastY = y;
             vel += (dy - vel) * 0.1;
             if (!reduce) rows.forEach((r) => {
                 r.x -= (0.6 + Math.abs(vel) * 0.35) * r.dir;
-                const half = r.el.scrollWidth / 2;
-                if (r.x <= -half) r.x += half;
-                if (r.x > 0) r.x -= half;
+                if (r.x <= -r.half) r.x += r.half;
+                if (r.x > 0) r.x -= r.half;
                 r.el.style.transform = `translate3d(${r.x}px,0,0) skewX(${Math.max(-12, Math.min(12, -vel * 0.4))}deg)`;
             });
-            const sr = st.getBoundingClientRect();
-            const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - sr.top) / (sr.height + innerHeight * 0.35)));
-            const lit = Math.round(p * sws.length);
-            sws.forEach((s, i) => s.classList.toggle("lit", reduce || i < lit));
-            const pr = photo.parentElement.getBoundingClientRect();
-            if (!reduce) photo.style.transform = `translateY(${((pr.top + pr.height / 2) - innerHeight / 2) * -0.08 - 30}px)`;
+            const stTop = M.st - y;
+            if (stTop < vh * 1.5 && stTop > -M.stH - vh) {
+                const p = Math.max(0, Math.min(1, (vh * 0.85 - stTop) / (M.stH + vh * 0.35)));
+                const lit = reduce ? sws.length : Math.round(p * sws.length);
+                if (lit !== litN) { litN = lit; sws.forEach((s, i) => s.classList.toggle("lit", i < lit)); }
+            }
+            const phTop = M.ph - y;
+            if (!reduce && phTop < vh && phTop > -M.phH) photo.style.transform = `translate3d(0, ${((phTop + M.phH / 2) - vh / 2) * -0.08 - 30}px, 0)`;
             let cur = -1;
-            secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = i; });
-            navLinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+            M.secs.forEach((top, i) => { if (top - y <= vh * 0.4) cur = i; });
+            if (cur !== navCur) { navCur = cur; navLinks.forEach((a, i) => a.classList.toggle("on", i === cur)); }
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);

@@ -157,15 +157,20 @@ async function main() {
     }
 
     // ---------- Sizing ----------
+    // The canvas can be wider than the wrapper (CSS bleeds it to the left), so a hard swing
+    // never gets clipped. The camera still frames the wrapper; setViewOffset just widens the window.
     function resize() {
         const w = wrap.clientWidth, h = wrap.clientHeight;
         if (!w || !h) return;
-        renderer.setSize(w, h, false);
+        const cw = Math.max(w, canvas.clientWidth), bleed = cw - w;
+        renderer.setSize(cw, h, false);
         camera.aspect = w / h;
         camera.position.z = 7 * Math.max(1, 0.78 / camera.aspect);
+        if (bleed > 0) camera.setViewOffset(w, h, -bleed, 0, cw, h); else camera.clearViewOffset();
         camera.updateProjectionMatrix();
     }
-    new ResizeObserver(resize).observe(wrap);
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap); ro.observe(canvas);
     resize();
 
     // ---------- Physics state ----------

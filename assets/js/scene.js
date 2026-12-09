@@ -140,6 +140,11 @@ function init() {
     };
     const fallback = parse(document.body.dataset.blob ? document.body : { dataset: { blob: "0.62 0.3 0.62" } });
     const frames = sections.map(parse);
+    // section positions in page coordinates, measured on layout changes rather than every frame
+    let tops = [];
+    const measure = () => { tops = sections.map((el) => el.getBoundingClientRect().top + scrollY); };
+    measure();
+    new ResizeObserver(measure).observe(document.body);
     function target() {
         if (!sections.length) {
             const max = document.documentElement.scrollHeight - innerHeight;
@@ -148,7 +153,8 @@ function init() {
         }
         const mid = innerHeight * 0.5;
         let idx = 0;
-        sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) idx = i; });
+        const y = scrollY;
+        for (let i = 0; i < tops.length; i++) if (tops[i] - y <= mid) idx = i;
         return frames[idx];
     }
 
